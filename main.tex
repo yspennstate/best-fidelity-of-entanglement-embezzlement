@@ -1,0 +1,440 @@
+\documentclass[11pt]{amsart}
+\usepackage{amsmath,amssymb,lmodern,array,booktabs,longtable,graphicx}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={The best fidelity of entanglement embezzlement},pdfauthor={Yitzchak Shmalo}}
+\newtheorem{thm}{Theorem}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}
+\theoremstyle{remark}
+\newtheorem{rem}[thm]{Remark}
+\newtheorem{prop}[thm]{Proposition}
+\numberwithin{equation}{section}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\fig}[2]{\begin{figure}[tbp]\centering\includegraphics[width=0.8\linewidth]{figs/#1}\caption{#2}\label{fig:#1}\end{figure}}
+\emergencystretch=3em
+\raggedbottom
+
+\title[The best fidelity of embezzlement]{The best fidelity of entanglement embezzlement}
+\author[]{Yitzchak Shmalo}
+\thanks{Email: \texttt{yitzchak.shmalo@mail.huji.ac.il}. Einstein Institute of Mathematics and the Rachel and Selim Benin School of Computer Science and Engineering, The Hebrew University of Jerusalem, Jerusalem, Israel. Work done while in research partnership with Axia (BRAG Research Partnership).}
+\subjclass[2020]{Primary 81P40; Secondary 81P45, 15A42, 94A17}
+\keywords{Embezzlement of entanglement, universal embezzling family, catalyst, capacity of entanglement, Jacobi matrix}
+
+\pagestyle{plain}
+\begin{document}
+
+\begin{abstract}
+Two parties who share a suitable entangled state can create new entangled pairs from it by local unitaries, returning the shared state almost unchanged. For a maximally entangled target of rank $m$ and a shared state of Schmidt rank $n$ we find the best fidelity exactly: $1-F=\pi^2\ln^2m/(2\ln^2n)$ to leading order. One shared state, that of van Dam and Hayden multiplied by a sine window in $\ln i$, reaches $\pi^2S^2/(2\ln^2n)$ for every target of entanglement entropy $S$. Leung and Wang asked whether universal families with error of order $1/\ln^2n$ exist. They do. A regular family, whose coefficients are the first $n$ values of one decreasing function, cannot do better than $S/(2\ln n)$ on maximally entangled targets for infinitely many $n$, and we give one that attains this. The obstruction is the decreasing order: one sequence that is not decreasing reaches order $1/\ln^2n$ for every $n$. We also bound the error from below by the capacity of entanglement of the shared state.
+\end{abstract}
+
+\date{29 December 2026}
+\maketitle
+\thispagestyle{plain}
+
+\section{Introduction}\label{sec:intro}
+
+\subsection*{The task}
+Alice and Bob each hold two registers, a large one for a shared state and a small one for a new pair. The shared state is a unit vector $\xi$\phantomsection\label{def:xi}, and the small registers start in a product state. They want to apply a unitary $U$ on Alice's side and $V$ on Bob's side, with no communication, so that the large registers still hold $\xi$ and the small ones hold an entangled state $\varphi_\mu=\sum_j\sqrt{\mu_j}\,|jj\rangle$\phantomsection\label{def:target} (Figure~\ref{fig:task}). This cannot be done exactly, because local unitaries do not change the Schmidt coefficients. Van Dam and Hayden~\cite{vDH03} showed that it can be done as accurately as we please, and called it embezzlement. We measure the accuracy by
+\begin{equation}\label{eq:F}
+F(\xi,\mu)=\max_{U,V}\bigl|\langle\xi\otimes\varphi_\mu,(U\otimes V)\,\xi\otimes|11\rangle\rangle\bigr| ,
+\end{equation}\phantomsection\label{def:F}
+where the local spaces are taken as large as needed. Write $F^*(n,\mu)$ for the supremum of $F(\xi,\mu)$ over $\xi$ of Schmidt rank at most $n$\phantomsection\label{def:Fstar}, and $F^*(n,m)$ when $\varphi_\mu$ is maximally entangled of rank $m$. So $\log_2n$ is the number of qubits each side needs for the shared state and $\log_2m$ is the number of ebits borrowed.
+
+\fig{task}{The task. Only local unitaries are allowed.}
+
+\subsection*{What was known}
+The state of van Dam and Hayden has Schmidt coefficients proportional to $1/\sqrt i$ and satisfies $F\ge1-\ln m/\ln n$ for every target of rank $m$. They also noted that Fannes' inequality forces the error to be at least of order $1/\ln n$ in trace distance, which is order $1/\ln^2n$ for $1-F$. Leung and Wang~\cite{LW14} recorded a construction of Harrow and Shor, a superposition with sine weights as in the coherent state exchange of~\cite{LTW13}, that reaches $1-\pi^2/(2\log_2^2n)$ for one fixed target. For one ebit the order $1/\ln^2n$ cannot be improved: following van Dam and Hayden, Leung, Toner and Watrous~\cite{LTW13} showed that without communication a game that asks for one ebit is won with probability at most $1-1/(32\log^2(3d))$, where $d$ is the dimension of the shared state, and noted that the sine weights attain this rate. Call a family of shared states \emph{regular} if its Schmidt coefficients are $f(i)$ up to normalisation, with $f$ decreasing and independent of $n$. They left open whether some regular or general universal family reaches $1-F=O(1/\log^2n)$. Universal families arising from chaotic evolution are studied in~\cite{KOPAI26}, and the best fidelity for the Schmidt spectra of particular many body states in~\cite{ZLC26,vLSWW24}. When classical communication is allowed, the families that embezzle every target were characterised through their Schmidt coefficients by Zanoni, Theurer and Gour~\cite[Theorem~6]{ZTG24}; Sierant~\cite{Sie26} relates the property to nonlocal magic, see also~\cite{AST26}.
+
+\subsection*{Results}
+
+\begin{thm}[the exact optimum]\label{thm:exact}
+Let $(T_nv)_r=v_{\lceil r/m\rceil}/\sqrt m$ for $v\in\R^n$ and $1\le r\le n$.\phantomsection\label{def:Tn} Then $F^*(n,m)$ is the largest eigenvalue of $(T_n+T_n^*)/2$. \phantomsection\label{def:beta}If $n=m^K$, then $F^*(n,m)=\cos\theta$, where $\theta$ is the smallest positive solution of
+\begin{equation}\label{eq:theta}
+2(\cos\theta-\beta)\sin(K+1)\theta=(1-\beta^2)\sin K\theta,\qquad\beta=m^{-1/2}.
+\end{equation}
+\end{thm}
+
+\begin{thm}[the sharp rate]\label{thm:rate}
+As $n\to\infty$,
+\[
+1-F^*(n,m)=\frac{\pi^2\ln^2m}{2\ln^2n}\,\bigl(1+o(1)\bigr).
+\]
+For $n=m^K$ one has $F^*(n,m)=\cos\bigl(\pi/(K+2/(1-\beta))\bigr)+O(K^{-5})$.
+\end{thm}
+
+\begin{thm}[one state for every target]\label{thm:universal}
+Put $\ell=\ln n+4$ and let $\xi_n=\sum_{i\le n}\sqrt{p_i}\,|ii\rangle$ with\phantomsection\label{def:xin}
+\begin{equation}\label{eq:window}
+p_i=\frac{c_n}{i}\,\sin^2\frac{\pi(\ln i+2)}{\ell},
+\end{equation}\phantomsection\label{def:window}
+where $c_n$ makes $\sum p_i=1$. For every target $\mu$ of finite rank, with entropy $S=-\sum\mu_j\ln\mu_j$,\phantomsection\label{def:S}
+\[
+1-F(\xi_n,\mu)=\frac{\pi^2S^2}{2\ln^2n}+o\Bigl(\frac1{\ln^2n}\Bigr).
+\]
+\end{thm}
+
+\begin{thm}[regular families]\label{thm:regular}
+Let $f$ be a decreasing positive function on the positive integers, $C_f(n)=\sum_{i\le n}f(i)^2$\phantomsection\label{def:f}, and let $\xi_n$ have Schmidt coefficients $f(i)/\sqrt{C_f(n)}$, $i\le n$. For every maximally entangled target $\mu$ of rank $m\ge2$, with $S=\ln m$,
+\[
+\limsup_{n\to\infty}\,\bigl(1-F(\xi_n,\mu)\bigr)\ln n\ge\frac S2 .
+\]
+For $f(i)^2=\ln(\ln i+3)/i$ one has $\bigl(1-F(\xi_n,\mu)\bigr)\ln n\to S/2$.
+\end{thm}
+
+\begin{thm}[capacity is needed]\label{thm:capacity}
+Let $\xi$ have capacity of entanglement $C$, the variance of $-\ln p$ under its squared Schmidt coefficients $p$.\phantomsection\label{def:capC} Let $S$ and $V$ be the mean and variance of $-\ln\mu$,\phantomsection\label{def:Vvar} put $F=F(\xi,\mu)$ and $h=\sqrt{2(1-F)}$.\phantomsection\label{def:h} Then
+\begin{equation}\label{eq:cap}
+S\le2h\Bigl(\sqrt{C+V+S^2/4}+\tfrac54\Bigr)+h^2 .
+\end{equation}
+In particular $1-F\ge(1+o(1))\,S^2/(8C)$ when $C\to\infty$, and $1-F^*(n,\mu)\ge(1+o(1))\,S^2/(2\ln^2n)$.
+\end{thm}
+
+For a maximally entangled target, $S=\ln m$, Theorems~\ref{thm:rate} and~\ref{thm:universal} agree, so the single state~\eqref{eq:window} is asymptotically optimal for all of them at once. For one ebit the error $\pi^2/(2\log_2^2n)$ was already reached by the construction of Harrow and Shor, and the order $1/\ln^2n$ was known to be best possible by the argument of van Dam and Hayden, made explicit in~\cite{LTW13}. What is new is that the constant $\pi^2/2$ is best possible, so their state is asymptotically optimal. In practical terms, to borrow one ebit with $1-F=0.01$ the optimal state needs $16$ qubits on each side, while $1/i$ needs about $57$; for $1-F=10^{-4}$ the numbers are $216$ and about $5700$.
+
+\medskip
+\begin{center}
+\begin{tabular}{llll}
+\toprule
+shared state & target & error $1-F$ & proof\\
+\midrule
+best of rank $n$ & flat, rank $m$ & $\pi^2\ln^2m/(2\ln^2n)$ & \S\S\ref{sec:exact}, \ref{sec:rate}\\
+one sine window & any, entropy $S$ & $\pi^2S^2/(2\ln^2n)$ & \S\ref{sec:universal}\\
+any regular family & flat, entropy $S$ & $\ge S/(2\ln n)$ i.o., sharp & \S\ref{sec:regular}\\
+one nested sequence & any & $O(1/\ln^2n)$ & \S\ref{sec:regular}\\
+any state, capacity $C$ & any, entropy $S$ & at least $S^2/(8C)$ & \S\ref{sec:capacity}\\
+\bottomrule
+\end{tabular}
+\end{center}
+\medskip
+
+Here a target is \emph{flat} if it is maximally entangled. Section~\ref{sec:matrix} turns the problem into an eigenvalue problem, Section~\ref{sec:exp} describes an experiment, and Appendix~\ref{sec:notation} lists the notation.
+
+\section{The matrix behind the problem}\label{sec:matrix}
+
+Let $\alpha_1\ge\alpha_2\ge\cdots$ be the Schmidt coefficients of $\xi\otimes|11\rangle$\phantomsection\label{def:alphabeta} and $\beta_1\ge\beta_2\ge\cdots$ those of $\xi\otimes\varphi_\mu$. By von Neumann's trace inequality the largest overlap of two bipartite vectors under local unitaries is
+\begin{equation}\label{eq:vn}
+F(\xi,\mu)=\sum_r\alpha_r\beta_r .
+\end{equation}
+If $v_1\ge\cdots\ge v_n\ge0$ are the Schmidt coefficients of $\xi$\phantomsection\label{def:v}, then $\alpha=(v,0,0,\dots)$ and $\beta$ is the decreasing rearrangement of the numbers $v_i\sqrt{\mu_j}$ (Figure~\ref{fig:rankspectra}).
+
+\fig{rankspectra}{The two spectra compared in~\eqref{eq:vn}, for the optimal state with $n=32$ and one ebit. The overlap counts only the first $n$ ranks.}
+
+\begin{lem}\label{lem:matrix}
+$F^*(n,m)$ is the largest eigenvalue of $H_n=(T_n+T_n^*)/2$.\phantomsection\label{def:Hn}
+\end{lem}
+
+\begin{proof}
+Here $\beta_r=v_{\lceil r/m\rceil}/\sqrt m=(T_nv)_r$ for $r\le n$, so $F(\xi,\mu)=\langle v,T_nv\rangle=\langle v,H_nv\rangle$ for the decreasing unit vector $v$. Now let $w\ge0$ be any unit vector in $\R^n$ and $v$ its decreasing rearrangement. By the rearrangement inequality, $\sum_{r\le n}w_r(T_nw)_r\le\sum_{r\le n}v_r\,u_r$, where $u$ is the decreasing rearrangement of $(T_nw)_1,\dots,(T_nw)_n$. These $n$ numbers are among the entries $w_i/\sqrt m$, each taken at most $m$ times, so $u_r\le v_{\lceil r/m\rceil}/\sqrt m$. Hence $\langle w,T_nw\rangle\le\langle v,T_nv\rangle$. The matrix $H_n$ has nonnegative entries, so its largest eigenvalue is the maximum of $\langle w,H_nw\rangle$ over such $w$.
+\end{proof}
+
+The matrix is sparse (Figure~\ref{fig:matrixT}). It is the operator of multiplication of ranks by $m$, so in the variable $\ln r$ it is close to a translation by $\ln m$. That observation is behind everything that follows: the best catalyst is a particle in a box of length $\ln n$ in that variable.
+
+\fig{matrixT}{The matrix $T_n$. Each row has one entry $m^{-1/2}$.}
+
+\section{The exact solution}\label{sec:exact}
+
+Let $n=m^K$ and cut $\{1,\dots,n\}$ into the levels $L_0=\{1\}$ and $L_k=\{m^{k-1}<i\le m^k\}$ for $1\le k\le K$\phantomsection\label{def:levels} (Figure~\ref{fig:levels}). Let $u_k$ be the unit vector that is constant on $L_k$ and zero elsewhere.
+
+\fig{levels}{The levels for $m=2$. The size of the level is written above it.}
+
+\begin{proof}[Proof of Theorem~\ref{thm:exact}]
+The first claim is Lemma~\ref{lem:matrix}. For $1\le k<K$, the rows $r$ with $\lceil r/m\rceil\in L_k$ are exactly those in $L_{k+1}$, and $|L_{k+1}|=m|L_k|$, so $T_nu_k=u_{k+1}$. Also $T_nu_K=0$, while $T_nu_0$ is $m^{-1/2}$ on the first $m$ rows, which is $\beta u_0+\sqrt{1-\beta^2}\,u_1$. The adjoint sums blocks of $m$ entries, and one checks $T_n^*u_{k+1}=u_k$ for $k\ge1$, $T_n^*u_1=\sqrt{1-\beta^2}\,u_0$ and $T_n^*u_0=\beta u_0$. So the span $W$ of $u_0,\dots,u_K$ is invariant under $H_n$, and in this basis $H_n$ is the Jacobi matrix $J_K$\phantomsection\label{def:JK} with one diagonal entry $\beta$ at $u_0$, first hopping $\sqrt{1-\beta^2}/2$ and all others $1/2$ (Figure~\ref{fig:chain}).
+
+\fig{chain}{The chain $J_K$, a tight binding chain with one special site at the start.}
+
+The matrix $H_n$ has nonnegative entries, so it has a nonnegative eigenvector for its largest eigenvalue. That eigenvector is not orthogonal to the constant vector, which lies in $W$. Its projection on $W$ is therefore a nonzero eigenvector with the same eigenvalue. So the largest eigenvalue of $H_n$ is that of $J_K$.
+
+To diagonalise $J_K$, try $\lambda=\cos\theta$ and components $x_k=\sin(K+1-k)\theta$ for $k\ge1$\phantomsection\label{def:xk}. All rows $k\ge2$ hold, with $x_{K+1}=0$. Row $1$ reads $\sqrt{1-\beta^2}\,x_0+x_2=2\cos\theta\,x_1$, which gives $x_0=\sin(K+1)\theta/\sqrt{1-\beta^2}$. Row $0$ reads $(\cos\theta-\beta)x_0=\sqrt{1-\beta^2}\,x_1/2$, which is~\eqref{eq:theta}. The difference of the two sides of~\eqref{eq:theta} is positive just right of $0$ and negative at $\theta=\pi/(K+1)$, so there is a root in between. For that root all $x_k$ are positive, and a positive eigenvector of an irreducible nonnegative matrix belongs to the largest eigenvalue.
+\end{proof}
+
+The case $K=0$ gives $F^*=\beta$, the overlap with no shared state at all. For $m=2$ and $K=1$ the root has $\cos\theta=\cos^2(\pi/8)$, which is therefore $F^*(2,2)$. Figure~\ref{fig:rootfig} shows the equation and Figure~\ref{fig:spectrumJ} the whole spectrum of $J_K$. Figure~\ref{fig:fidelity} shows the optimum against the size of the shared state, and Figure~\ref{fig:alln} the values for $n$ that are not powers of $m$.
+
+\fig{rootfig}{The two sides of~\eqref{eq:theta}, subtracted, for $m=2$. The dots are the smallest positive roots.}
+\fig{spectrumJ}{The eigenvalues of $J_K$ for $m=2$. They follow a cosine band; only the top one matters here.}
+\fig{fidelity}{The optimal fidelity against the number of qubits of the shared state, for three target ranks, and the fidelity of $1/i$ for one ebit.}
+\fig{alln}{The largest eigenvalue of $H_n$ for every $n$ up to $256$, and Theorem~\ref{thm:exact} at the powers of two.}
+
+The optimal state itself is explicit: $v_i=x_k/\sqrt{|L_k|}$ for $i\in L_k$. So the probability $x_k^2$ of level $k$ follows a sine squared, and inside a level all coefficients are equal. Since $|L_k|$ is proportional to $i$, this is the law $1/i$ of van Dam and Hayden under a sine window. Figures~\ref{fig:amplitudes}--\ref{fig:vectorfull} show it.
+
+\fig{amplitudes}{The level amplitudes $x_k$ for $m=2$ and three sizes.}
+\fig{sines}{The amplitudes against $k/K$. For large $K$ they approach $\sin\pi(1-k/K)$; for moderate $K$ the window is shifted towards small ranks.}
+\fig{catalysts}{The squared Schmidt coefficients for $n=2^{12}$: the optimum, the window~\eqref{eq:window} and $1/i$.}
+\fig{profile}{Probability per unit of $u=\ln i/\ln n$. The optimum and the window approach $2\sin^2\pi u$ slowly; $1/i$ is flat.}
+\fig{vectorfull}{The optimal squared coefficients found from the full $n\times n$ matrix, for a power of two and for $n=384$.}
+
+\begin{rem}
+Without the special site, that is at $\beta=0$, the chain with $K+1$ sites is a familiar object. Its top eigenvector $\sin\bigl((k+1)\pi/(K+2)\bigr)$, with eigenvalue $\cos\bigl(\pi/(K+2)\bigr)$, is the two mode state of $K$ photons with the best possible phase estimate in an interferometer~\cite{SP90,BW00}. In both problems one looks for a state that overlaps as much as possible with its shift by one step: a shift in photon number there, and in $\log_m$ of the Schmidt rank here. The special site only lengthens the box from $K+2$ to $K+2/(1-\beta)$.
+\end{rem}
+
+\begin{rem}[the backward shift]\label{rem:shift}
+The upper bound in Theorem~\ref{thm:exact} has a second proof that uses no levels. The matrix $T_n$ is a contraction, and for $K=\lceil\log_mn\rceil$ it satisfies $T_n^K(T_n-\beta)=0$: the vector $T_n^Kv$ is $\beta^Kv_1$ times $(1,\dots,1)$, and $T_n$ multiplies $(1,\dots,1)$ by $\beta$. Hence $T_n^j\to0$. With $\Delta=(1-T_n^*T_n)^{1/2}$\phantomsection\label{def:shift} the map $v\mapsto(\Delta v,\Delta T_nv,\Delta T_n^2v,\dots)$ is then an isometry, which turns $T_n$ into the restriction of the backward shift $B\otimes1$ to an invariant subspace; this is the model of Sz.-Nagy and Foia\c{s}. The subspace lies in $\mathcal N\otimes\mathbb C^n$, where $\mathcal N=\ker B^K(B-\beta)$ is spanned by the first $K$ basis vectors $e_0,\dots,e_{K-1}$ and the unit vector $f_\beta=\sqrt{1-\beta^2}\sum_{j\ge0}\beta^je_{K+j}$. So the numerical radius of $T_n$ is at most that of $B$ on $\mathcal N$. There $Be_0=0$, $Be_j=e_{j-1}$ and $Bf_\beta=\sqrt{1-\beta^2}\,e_{K-1}+\beta f_\beta$, and the symmetric part of this matrix is $J_K$, read in the order $f_\beta,e_{K-1},\dots,e_0$. Thus the optimal fidelity at $n=m^K$ is the numerical radius of the largest operator allowed by the relation $T^K(T-\beta)=0$. Bounds of this kind for contractions annihilated by a given function are the constrained von Neumann inequalities of Badea and Cassier~\cite{BC02}. At $\beta=0$ this one is the bound $\cos\bigl(\pi/(K+2)\bigr)$ of Haagerup and de la Harpe~\cite{HdlH92} for a contraction with $T^{K+1}=0$.
+\end{rem}
+
+\begin{rem}[every $n$]\label{rem:tree}
+For a general $n$, cut $\{1,\dots,n\}$ at all the numbers $m^i\lfloor n/m^j\rfloor$ and $m^i\lceil n/m^j\rceil$ with $i,j\ge0$ that do not exceed $n$. This gives $O(\ln^2n)$ pieces. The set of cuts is closed under $b\mapsto\lfloor b/m\rfloor$, $b\mapsto\lceil b/m\rceil$ and, up to $n$, under $b\mapsto mb$, so $T_n$ and $T_n^*$ keep functions that are constant on the pieces. As in the proof above, the largest eigenvalue of $H_n$ is that of its restriction to these functions. In the basis of normalised indicators this restriction is a weighted tree, because every piece $c$ lies inside $m$ times exactly one piece $q$: the root $\{1\}$ carries the diagonal entry $\beta$, and $c$ hangs below $q$ with the entry $\frac12\sqrt{|c|/(m|q|)}$. A number exceeds the largest eigenvalue exactly when all pivots of Gaussian elimination from the leaves to the root are positive, so bisection computes $F^*(n,m)$ with $O(\ln^2n)$ operations per bit. The program \emph{tree.py} does this; for $n$ near $10^{24}$ it takes a fraction of a second, and it agrees with the dense matrix to $10^{-14}$ in $300$ random cases with $n\le1500$.
+\end{rem}
+
+\section{The sharp rate}\label{sec:rate}
+
+\begin{proof}[Proof of Theorem~\ref{thm:rate}]
+Expanding $\sin K\theta=\sin\bigl((K+1)\theta-\theta\bigr)$ in~\eqref{eq:theta} gives
+\[
+\tan(K+1)\theta=-\frac{(1-\beta^2)\sin\theta}{(1+\beta^2)\cos\theta-2\beta}.
+\]
+The root lies in $(0,\pi/(K+1))$, so it tends to zero, and the right side is $-\frac{1+\beta}{1-\beta}\,\theta+O(\theta^3)$. Hence $(K+1)\theta=\pi-\frac{1+\beta}{1-\beta}\theta+O(\theta^3)$, that is $\theta=\pi/(K+2/(1-\beta))+O(K^{-4})$. This gives the second statement. For general $n$ take $K$ with $m^K\le n<m^{K+1}$. Since $F^*(n,m)$ increases with $n$, it lies between the values at $m^K$ and $m^{K+1}$, both of which are $1-\pi^2/(2K^2)+O(K^{-3})$.
+\end{proof}
+
+The shift $2/(1-\beta)$, about $6.8$ for one ebit, matters in practice: it is worth almost seven free qubits. Figures~\ref{fig:infidelity}--\ref{fig:rankm} show the rate, the constant and the shift.
+
+\fig{infidelity}{The error for one ebit. The optimum falls as $1/K^2$, the law $1/i$ as $1/K$.}
+\fig{constant}{The product $(1-F^*)K^2$ divided by $\pi^2/2$.}
+\fig{shift}{The shift $\pi/\theta-K$ and its limit $2/(1-\beta)$ (dashed).}
+\fig{qubits}{Qubits per side needed for one ebit at a given error.}
+\fig{rankm}{Qubits per side needed to borrow several ebits. The dashed lines are $\pi/\sqrt{2(1-F)}$ per ebit.}
+\fig{random}{Six thousand random shared states with $n=32$ against the optimum. None exceeds it.}
+
+\section{One state for every target}\label{sec:universal}
+
+The optimal state above was built for the rank $m$: its levels are powers of $m$. A smooth window does not see $m$, and serves every target.
+
+\begin{proof}[Proof of Theorem~\ref{thm:universal}]
+Let $v_i=\sqrt{p_i}$ with $p_i$ as in~\eqref{eq:window}. Let $m$ be the rank of $\mu$, and write $y=\ln r+2$ and $c_j=-\ln\mu_j$.\phantomsection\label{def:y}
+
+\emph{Monotonicity.} The derivative of $\ln v$ in $\ln i$ is $(\pi/\ell)\cot(\pi y/\ell)-1/2$, with $y=\ln i+2$, and $\cot z\le1/z$ on $(0,\pi)$. Since $y\ge2$, $v$ is decreasing on $[1,n]$. Also $c_n=(2/\ell)(1+o(1))$.
+
+\emph{The identity to estimate.} By~\eqref{eq:vn}, and since both spectra have norm one,
+\begin{equation}\label{eq:dist}
+1-F=\tfrac12\sum_{r\le n}(v_r-\beta_r)^2+\tfrac12\sum_{r>n}\beta_r^2 .
+\end{equation}
+
+\emph{Comparing ranks.} Let $s(t)=-\ln p_{e^t}=t-2\ln\sin\bigl(\pi(t+2)/\ell\bigr)-\ln c_n$ for real $t\in[0,\ln n]$. It increases, and $s'(t)=1-(2\pi/\ell)\cot\bigl(\pi(t+2)/\ell\bigr)$. Let $T$ be its inverse. The number of $i\le n$ with $p_i\ge e^{-\sigma}$ is the integer part of $e^{T(\sigma)}$, so the number $M(\sigma)$ of pairs $(i,j)$ with $p_i\mu_j\ge e^{-\sigma}$ is $\sum_j\bigl(e^{T(\sigma-c_j)}+O(1)\bigr)$. The number $\sigma_r=-\ln\beta_r^2$ is the point where $M$ reaches $r$. Let $y'=\ell-2-\ln r$ and $d=\min(y,y')$, and take $d$ larger than a constant $d_0$ depending on $\mu$. Then $s'$ lies between $1/2$ and $3/2$ near $\ln r$, $s''=O(1/d^2)$ and $1-s'=O(1/d)$. Hence, for $\sigma$ within $O(1/d)$ of $s(\ln r)$,
+\[
+\ln M(\sigma)=T(\sigma)-(T'(\sigma)-1)\,S+O(d^{-2}),
+\]
+where we used $T(\sigma-c)=T(\sigma)-cT'(\sigma)+O(d^{-2})$ and $\sum_j\mu_j=1$. Solving $M=r$ gives\phantomsection\label{def:xr}
+\begin{equation}\label{eq:x}
+x_r:=\sigma_r-s(\ln r)=\bigl(1-s'(\ln r)\bigr)S+O(d^{-2})=\frac{2\pi S}{\ell}\cot\frac{\pi y}{\ell}+O(d^{-2}).
+\end{equation}
+
+\emph{The main term.} For $d\ge d_0$ we have $(v_r-\beta_r)^2=p_r(1-e^{-x_r/2})^2=p_rx_r^2/4\,(1+O(1/d))$. Summing, the leading part of $x_r$ contributes
+\[
+\sum_r\frac{c_n}{r}\sin^2\frac{\pi y}{\ell}\cdot\frac{\pi^2S^2}{\ell^2}\cot^2\frac{\pi y}{\ell}
+=\frac{\pi^2S^2c_n}{\ell^2}\sum_r\frac{\cos^2(\pi y/\ell)}r=\frac{\pi^2S^2}{\ell^2}\,(1+o(1)).
+\]
+The error term in~\eqref{eq:x} is harmless: since $p_r\le C'd^2/(r\ell^3)$ and the leading part of $x_r$ is $O(1/d)$ near either end, the cross term and the square sum to $O\bigl(\ell^{-3}\sum_r1/(rd)\bigr)=O(\ell^{-3}\ln\ell)$.
+
+\emph{The ends.} There are boundedly many $r$ with $y<d_0$, each with $p_r,\beta_r^2=O(\ell^{-3})$. The $r\le n$ with $y'<d_0$ fill a range of bounded length in $\ln r$, where $p_r=O(1/(r\ell^3))$ and $\beta_r\le v_{\lceil r/m\rceil}$, so their sum is $O(\ell^{-3})$. For the last term of~\eqref{eq:dist}, the pairs $(i,j)$ with $i\le\mu_jn$ number at most $n$, so $\sum_{r>n}\beta_r^2$ is at most $\sum_j\mu_j\sum_{\mu_jn<i\le n}p_i=O(\ell^{-3})$. Altogether $1-F=\pi^2S^2/(2\ell^2)+o(\ell^{-2})$, and $\ell=\ln n+4$.
+\end{proof}
+
+Figure~\ref{fig:displacement} shows~\eqref{eq:x} against exact spectra, and Figure~\ref{fig:budget} where in the spectrum the error sits. Figures~\ref{fig:universalratio} and~\ref{fig:universalerror} test the theorem itself for four targets, with catalysts of rank up to $2^{400}$.
+
+\fig{displacement}{The rank by rank displacement~\eqref{eq:x} for the target $(0.8,0.2)$: exact values and the cotangent.}
+\fig{budget}{Where the error $1-F$ comes from, for one ebit. Small and large ranks contribute; the middle does not.}
+\fig{universalratio}{The error of the single window state divided by $\pi^2S^2/(2\ln^2n)$.}
+\fig{universalerror}{The window state and $1/i$ for four targets.}
+
+The window can be chosen otherwise. For a density $w$ on $[0,1]$ in the variable $u=\ln i/\ln n$\phantomsection\label{def:wdens}, the same computation gives $1-F\approx S^2J(w)/(8\ln^2n)$ with $J(w)=\int w'^2/w$, the Fisher information. The smallest $J$ for a density supported on $[0,1]$ is $4\pi^2$, attained by $w=2\sin^2\pi u$ (Figure~\ref{fig:windows}).
+
+\fig{windows}{Some windows and their Fisher information, in units of $4\pi^2$.}
+
+\section{Regular families}\label{sec:regular}
+
+A regular family is prepared once and for all: a larger $n$ only adds terms, each smaller than the ones before. This section shows that the price is a whole power of $\ln n$, and that it is paid for the decreasing order.
+
+\begin{proof}[Proof of Theorem~\ref{thm:regular}]
+\emph{The lower bound.} Here $\beta_r^2$ runs through the numbers $f(i)^2/(mC_f(n))$, each $m$ times, in decreasing order. For $n=m^k$ the first $n$ of them are those with $i\le m^{k-1}$, so $\sum_{r>n}\beta_r^2=1-C_f(m^{k-1})/C_f(m^k)$. Let $\varepsilon_k=1-F(\xi_n,\mu)$ at $n=m^k$. From~\eqref{eq:dist}, keeping first only the sum over $r>n$ and then only the term $r=1$,
+\[
+C_f(m^{k-1})\ge(1-2\varepsilon_k)\,C_f(m^k),\qquad\varepsilon_k\ge\frac a{C_f(m^k)},
+\]
+where $a=\tfrac12f(1)^2(1-m^{-1/2})^2$.
+Suppose $\limsup k\varepsilon_k<1/2$, so that $\varepsilon_k\le\eta/k$ for some $\eta<1/2$ and all $k>k_0\ge1$. The first inequality gives $C_f(m^k)\le C_f(m^{k_0})\prod_{k_0<j\le k}(1-2\eta/j)^{-1}\le Ak^{2\eta}$ for a constant $A$. The second then gives $\varepsilon_k\ge(a/A)k^{-2\eta}$, which exceeds $\eta/k$ for large $k$. So $\limsup k\varepsilon_k\ge1/2$. Since $\ln n=kS$, this is the claim.
+
+\emph{The family that attains it.} Let $f(i)^2=\ln(\ln i+3)/i$, a decreasing function, and $t=\ln n$. Comparing the sum with the integral, $C_f(x)=(\ln x+3)\ln(\ln x+3)-\ln x+c+o(1)$ for a constant $c$. The ranks beyond $n$ carry $1-C_f(n/m)/C_f(n)+O(1/n)=(S/t)(1+o(1))$. The remaining sum in~\eqref{eq:dist} is
+\[
+\frac1{C_f(n)}\sum_{r\le n}\Bigl(f(r)-\frac{f(q)}{\sqrt m}\Bigr)^2,\qquad q=\lceil r/m\rceil .
+\]
+Here $mq=r+O(m)$ and $\ln q=\ln r-S+O(m/r)$, so each term is $O\bigl(1/(r\ln^2r)+\ln\ln r/r^3\bigr)$ and the sum stays bounded. Since $C_f(n)$ grows like $t\ln t$, this part is $o(1/t)$. Hence $1-F=(S/(2t))(1+o(1))$.
+\end{proof}
+
+The same computation for the state of van Dam and Hayden, $f(i)^2=1/i$, gives $(1-F)\ln n\to(S+c_m)/2$ with $c_m=\sum_{r\ge1}\bigl(r^{-1/2}-(m\lceil r/m\rceil)^{-1/2}\bigr)^2$, and $c_2=0.0947$. So their state has the best possible order among regular families, and its constant is within $14$ percent of the best for one ebit. Figure~\ref{fig:regular} shows the slow approach to these limits.
+
+\fig{regular}{The error of three regular families for one ebit, in units of $S/\ln n$, and of the sine window, which depends on $n$. The horizontal line is the lower bound $1/2$ of Theorem~\ref{thm:regular}. The slow ramp is $f(i)^2=\min\{1,((\ln i+2)/40)^2\}/i$.}
+
+\subsection*{The order, not the independence of $n$, is what costs}
+
+Call a family \emph{nested} if its coefficients are, up to normalisation, the first $n$ values of one positive sequence $f$. Regular families are the nested families with $f$ decreasing. Without that condition the lower bound is false. Let $u_i$ be the van der Corput sequence in base $2$\phantomsection\label{def:vdc}: if $i=\sum_pb_p2^p$ with digits $b_p$, then $u_i=\sum_pb_p2^{-p-1}$.
+
+\begin{prop}\label{prop:nested}
+Put $f(i)^2=u_i^{-1}\sin^2\bigl(\pi(\ln(1/u_i)+2)/(\ln i+4)\bigr)$ and let $\xi_n$ have Schmidt coefficients $f(i)/\sqrt{C_f(n)}$, $i\le n$. For every target $\mu$ of finite rank there is a constant $C$ with $1-F(\xi_n,\mu)\le C/\ln^2n$ for all $n\ge2$.
+\end{prop}
+
+\begin{proof}
+Since $1/(2i)\le u_i<1$, the argument of the sine lies in $(0,\pi)$. Let $\ell=\ln n+4$, let $C$ and $c$ denote constants depending only on $\mu$, and let $n$ be large. Write $\theta(\xi)=\arccos F(\xi,\mu)$. For unit vectors $\xi,\xi'$ at angle $\delta$, the triangle inequality for angles gives $\theta(\xi)\le\theta(\xi')+2\delta$. We replace $f$ by simpler vectors in two steps.
+
+\emph{Freezing the window.} Put $x_i=\ln(1/u_i)+2$ and $g(i)=u_i^{-1/2}\sin(\pi x_i/\ell)$ for $i\le n$.\phantomsection\label{def:freeze} As $x_i\le\ln i+4\le\ell$, we have $|f(i)-g(i)|\le\pi\ln(n/i)\,u_i^{-1/2}/\ell$. For $2^{k-1}\le i<2^k$ the numbers $u_i$ are the odd multiples of $2^{-k}$ below $1$, so $\sum u_i^{-1}\le Ck2^k$ over this range. Summing over $k$ gives $\sum_{i\le n}(f-g)^2\le Cn\ln n/\ell^2$.
+
+\emph{Cutting into blocks.} According to the binary digits of $n+1$, the set $\{0,\dots,n\}$ is a disjoint union of blocks $B=\{N+t:0\le t<M\}$, where the $M$ are distinct powers of two and $N$ is the sum of the larger ones. On such a block $u_{N+t}=u_N+u_t$, the numbers $u_t$ are the $l/M$ with $0\le l<M$, and $u_N\le1/(2M)$. So the values of $u$ on $B$ are $u_N+l/M$. Let $a(y)=y^{1/2}\sin\bigl(\pi(\ln y+2)/\ell\bigr)$ and let $h$ take the value $a(M/l)$ where $u=u_N+l/M$ with $l\ge1$, and $0$ where $l=0$. Here $g=a\bigl(M/(l+\tau)\bigr)$ with $\tau=u_NM\le\frac12$. Put $s=\ln(n/M)$. Differentiating $a$ in $\ln y$ over an interval of length at most $1/(2l)$, and using $\sin w\le\pi-w$, we find $|a(M/(l+\tau))-a(M/l)|\le CM^{1/2}(s+\ln l+3)/(\ell\,l^{3/2})$. Hence the squared differences over $l\ge1$ add up to at most $CM(s+3)^2/\ell^2$. For $l=0$ and $N\ge1$ (the block with $N=0$ has there only the unused number $0$) let $M'$ be the size of the preceding block. Then $u_N\ge1/(2M')$, and $a(1/u_N)^2\le CM'(\ln(n/M')+3)^2/\ell^2$. Since $M$ and $M'$ run over distinct powers of two up to $n+1$, we get $\sum_{i\le n}(g-h)^2\le Cn/\ell^2$. Together with the first step, $\|f-h\|^2\le Cn/\ell$.
+
+The largest block has $M\ge(n+1)/2$, and its terms with $\ln l$ in the middle half of $[0,\ell]$ already give $\|h\|^2\ge cn\ell$. So the angle between $f$ and $h$ is $O(1/\ell)$, and it suffices to show $1-F(h/\|h\|,\mu)\le C/\ell^2$.
+
+\emph{Blocks act separately.} The parts $h_B$ have disjoint supports. Letting the unitaries act on each block in its own subspace gives $1-F(h/\|h\|,\mu)\le\sum_Bq_B\bigl(1-F(h_B/\|h_B\|,\mu)\bigr)$ with $q_B=\|h_B\|^2/\|h\|^2$. Since $\|h_B\|^2\le M\sum_{l<M}1/l\le CM\ell$, we have $q_B\le CM/n$. The blocks with $s>\ell/2$ have total weight $O(n^{-1/2})$.
+
+\emph{One block.} Let $s\le\ell/2$. The coefficients of $h_B$ are proportional to $w_l=\psi(\ln l)/\sqrt l$, $1\le l<M$, where $\psi(x)=\sin\bigl(\pi(x+s+2)/\ell\bigr)$, and $\|w\|^2\ge c\ell$. Order the pairs $(l,j)$, $l\ge1$, by decreasing $\mu_j/l$, and let $r(l,j)$ be the position of $(l,j)$. Then $r(l,j)=l/\mu_j+O(1)$ and $r(l,j)\le l/\mu_j$. Pairing $(l,j)$ with $r(l,j)$ is an injection, so with $w_r=0$ for $r\ge M$,
+\[
+2\|w\|^2(1-F)\le\sum_{l<M,\,j}\bigl(\sqrt{\mu_j}\,w_l-w_{r(l,j)}\bigr)^2+\sum_{r\in E}w_r^2 ,
+\]
+where $E$ is the set of positions that are not used. Such an $r<M$ has $r=r(l,j)$ with $l\ge M$, so there are boundedly many, with $w_r^2=O(1/M)$. If $r=r(l,j)<M$ and $l$ is large, then $r^{-1/2}=(\mu_j/l)^{1/2}(1+O(1/l))$ and $\ln r=\ln l-\ln\mu_j+O(1/l)$, so the term is at most $C\bigl(\ell^{-2}+\psi(\ln l)^2l^{-2}\bigr)/l$. Since $\psi(\ln l)\le\pi(\ln l+s+2)/\ell$, these terms add up to at most $C\bigl(\ell^{-1}+(s+3)^2\ell^{-2}\bigr)$, and the boundedly many small $l$ add $O((s+3)^2/\ell^2)$. If $r(l,j)\ge M$, then $l\ge\mu_jM$ and $\psi(\ln l)\le C/\ell$, and the sum of $1/l$ over $\mu_jM\le l<M$ is bounded. Altogether $1-F\le C\bigl(\ell^{-2}+(s+3)^2\ell^{-3}\bigr)$.
+
+\emph{Conclusion.} The sum $\sum_B(M/n)\bigl(\ln(n/M)+3\bigr)^2$ is bounded, because the $M$ are distinct powers of two. Hence $\sum_Bq_B\bigl(1-F(h_B/\|h_B\|,\mu)\bigr)\le C/\ell^2$.
+\end{proof}
+
+So a shared state can be enlarged by adding terms, never changing the earlier ratios, and keep the order $1/\ln^2n$. What must be given up is that new terms are smaller than old ones.
+
+\section{Capacity of entanglement}\label{sec:capacity}
+
+The capacity of entanglement~\cite{YQ10,dBJKV19} is the variance of the modular Hamiltonian, and for a thermofield double it is the heat capacity. It controls embezzlement from above.
+
+\begin{proof}[Proof of Theorem~\ref{thm:capacity}]
+Let $a_r=\alpha_r^2$ and $b_r=\beta_r^2$, probability vectors with $H(b)-H(a)=S$\phantomsection\label{def:entropies}, where $H$ is the Shannon entropy. Put $r=(a+b)/2$ and $f=-\ln r$. From $H(b)=\sum_rb_rf_r-D(b\|r)$, where $D$ is the relative entropy, and the same for $a$,
+\[
+S=\sum(b-a)(f-H(r))-D(b\|r)+D(a\|r).
+\]
+Since $\sum(\sqrt a-\sqrt b)^2=2(1-F)=h^2$ and $(\sqrt a+\sqrt b)^2\le4r$, Cauchy--Schwarz bounds the sum by $2h\sqrt{\operatorname{Var}_r f}$. The two relative entropies are nonnegative and at most $\chi^2(a\|r)=\sum(a-b)^2/(2(a+b))\le h^2$. It remains to bound $\operatorname{Var}_rf\le\mathbb E_r(f-c)^2$ with $c=(H(a)+H(b))/2$, which is the average of $\mathbb E_a(f-c)^2$ and $\mathbb E_b(f-c)^2$. Write $f=-\ln a-\ln(r/a)$. Since $\ln^2\bigl((1+t)/2\bigr)\le\ln^22+t$ for $t\ge0$, we have $\mathbb E_a\ln^2(r/a)\le\ln^22+1<25/16$. Also $\operatorname{Var}_a(-\ln a)=C$ and $\operatorname{Var}_b(-\ln b)=C+V$. The triangle inequality gives $\mathbb E_a(f-c)^2\le(\sqrt{C+S^2/4}+5/4)^2$ and the same with $C+V$ for $b$. This proves~\eqref{eq:cap}. If $h$ does not tend to $0$, both consequences are clear, as $1-F=h^2/2$ stays away from zero; bounded $C$ forces this by~\eqref{eq:cap}. If $h\to0$, \eqref{eq:cap} gives $h\ge(1+o(1))S/(2\sqrt C)$, so $1-F\ge(1+o(1))S^2/(8C)$. For the second, a state of Schmidt rank $n$ has $C\le\frac14\ln^2(n-1)+1$~\cite{RW15}.
+\end{proof}
+
+So a family of states can only be embezzling if its capacity of entanglement diverges, and to borrow $S$ nats with error $1-F$ one needs $C\ge S^2/(8(1-F))$. For the window state $C$ grows like $(1/12-1/(2\pi^2))\ln^2n$, and the bound is within a factor $1.3$ of the truth (Figures~\ref{fig:capacity} and~\ref{fig:capacitygrowth}).
+
+\fig{capacity}{Random and structured shared states, one ebit: the distance $h$ against the variance of surprisal $W$ of the mean spectrum, and the bound $h\ge\sqrt{W+S}-\sqrt W$.}
+\fig{capacitygrowth}{Capacity divided by $\ln^2n$. The dashed lines are the limits $1/12$ and $1/12-1/(2\pi^2)$.}
+
+\section{The protocol, and an experiment}\label{sec:exp}
+
+For $m=2$ and $n=2^K$ the optimal protocol is very simple. Write $r-1$ in binary on $K$ qubits and put the empty target qubit above them. The pairing of ranks in~\eqref{eq:vn} sends $(r-1,0)$ to $(\lceil r/2\rceil-1,\,(r-1)\bmod 2)$. That is a cyclic shift of the $K+1$ qubits by one place (Figure~\ref{fig:circuit}). Alice and Bob each do it with $K$ swaps.
+
+\fig{circuit}{The whole protocol on one side: a cyclic shift of the target qubit and the $K$ catalyst qubits.}
+
+The shared state is also simple. Let pair $j$ be the $j$-th catalyst qubit of Alice together with that of Bob, and let $\Phi$ be a Bell pair. The optimal state is
+\[
+x_0\,|00\rangle^{\otimes K}+\sum_{k=1}^Kx_k\;|00\rangle^{\otimes(K-k)}\otimes|11\rangle\otimes\Phi^{\otimes(k-1)},
+\]
+a superposition of ladders of $k-1$ Bell pairs, marked by one pair in $|11\rangle$. It is a matrix product state of bond dimension two and can be prepared in depth proportional to $K$. The quantity $F^2$ is the probability of finding the shared state and a new Bell pair after the shifts, measured by undoing the preparation.
+
+\begin{center}
+\begin{tabular}{cccc}
+\toprule
+$K$ & qubits in all & $F$ & $F^2$\\
+\midrule
+0 & 2 & 0.707 & 0.500\\
+1 & 4 & 0.854 & 0.729\\
+2 & 6 & 0.906 & 0.820\\
+4 & 10 & 0.948 & 0.899\\
+8 & 18 & 0.976 & 0.952\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+With noisy swaps a longer register eventually costs more than it gains; a crude model is shown in Figure~\ref{fig:noisy}. Already $K=2$, six qubits in all, separates the optimal state from no catalyst by a wide margin.
+
+\fig{noisy}{A crude noise model, $F^2$ reduced by $(1-p)$ for each of the $2K$ swaps. Preparation errors are not included.}
+
+\section{Computations}\label{sec:numerics}
+
+The programs \emph{exact.py}, \emph{universal.py}, \emph{huge.py} and \emph{regular.py} reproduce the numbers; they and the figure scripts are at \url{https://github.com/yspennstate/best-fidelity-of-entanglement-embezzlement}. The first computes $F^*$ from the full matrix by power iteration, from $J_K$ and from~\eqref{eq:theta}; the three agree to $10^{-10}$, and a random search over shared states with $n\le16$ reaches the value and does not pass it. The second evaluates~\eqref{eq:vn} exactly for the window state. The third stores the spectrum in geometric blocks, which reaches $n=2^{400}$; the block width has to be small, and at $2\cdot10^{-3}$ it still moves the last ratio by $0.4$ percent.
+
+\section{Open problems}\label{sec:open}
+
+\begin{enumerate}
+\item Is $1-F^*(n,\mu)=(1+o(1))\,\pi^2S^2/(2\ln^2n)$ for every target $\mu$ of finite rank? Theorem~\ref{thm:universal} gives the upper bound and Theorem~\ref{thm:capacity} gives $S^2/(2\ln^2n)$ from below. The factor $\pi^2$ is lost because the proof of the latter uses only the mean and variance of the surprisal. Numerically, alternating between the ordering of the products $v_i\sqrt{\mu_j}$ and the top eigenvector of the resulting matrix finds much better states than~\eqref{eq:window} at finite $n$: for $\mu=(0.8,0.2)$ and $n=2^{13}$ the error is $0.0048$ against $0.0155$. Along $n=2^9,2^{11},\dots,2^{17}$ the increments of $\bigl(\pi^2S^2/(2(1-F))\bigr)^{1/2}$ per unit of $\ln n$ for the states found are $1.19$, $1.15$, $1.12$, $1.10$, where the value $1$ corresponds to the constant $\pi^2S^2/2$.
+\item Is there a closed form for $F^*(n,\mu)$ when $\mu$ has two different eigenvalues? The levels of Section~\ref{sec:exact} need all of them equal, so that $T_n$ maps a level to the next one.
+\item Does the bound $S/(2\ln n)$ for regular families hold for every target of finite rank? The proof uses that for $n=m^k$ the first $n$ ranks of the product are those with $i\le m^{k-1}$, whatever $f$ is. For unequal $\mu_j$ the cut depends on $f$.
+\item Does classical communication improve the constant $\pi^2/2$? The identity~\eqref{eq:vn} holds for local unitaries only.
+\item What is the best universal family for three or more parties? There is no Schmidt decomposition to replace~\eqref{eq:vn}.
+\end{enumerate}
+
+\section*{Code and data availability}
+{\raggedright The programs that reproduce the numbers and the figures are at
+\url{https://github.com/yspennstate/best-fidelity-of-entanglement-embezzlement}. A public description of Math Brain, a shared memory in which
+claims and proofs are recorded and looked up, is at \url{https://github.com/yspennstate/math-brain-public}, and
+the Math Brain research atlas is at \url{https://yspennstate.github.io/math-brain/}.\par}
+
+\section*{Acknowledgments}
+This paper is part of a research program on which AI agents, OpenAI Codex and Claude (Anthropic), work. They are
+connected to Math Brain~\cite{MathBrainRepo}, a shared, persistent memory in which agents record claims, proofs,
+failed attempts and methods, described in~\cite{MathBrainPaper}, and they work inside the Brain
+framework~\cite{BrainFramework}.
+
+\section*{Funding}
+Y. Shmalo was supported by the European Research Council (ERC) under the European Union's Horizon Europe research and innovation program (grant agreement No.~101041711), by Convex Nexus Capital, by the Israel Science Foundation (grant number 4101/25), and by Axia through the BRAG Research Partnership. Computational resources were provided in part by Google Cloud through its education credits program (credit 530550103).
+
+\section*{Declaration of competing interest}
+The author holds equity in Convex Nexus Capital and has a management role at Convex Nexus Capital.
+
+\clearpage
+\begingroup\large
+\section*{Declaration of generative AI}\par
+\endgroup
+This paper is part of a broader research project on AI proving mathematical problems. The task and the first embezzling family are due to van Dam and Hayden~\cite{vDH03}; the sine weights go back to Harrow and Shor and to Leung, Toner and Watrous~\cite{LTW13}; the question on universal families answered here was left open by Leung and Wang~\cite{LW14}; the capacity bound uses an inequality of Reeb and Wolf~\cite{RW15}. The sequence in Proposition~\ref{prop:nested} and the outline of its proof were proposed by an agent running Claude Opus 5.6 (Anthropic). Agents running Claude Sonnet 5.6 (Anthropic), working through Math Brain~\cite{MathBrainPaper,MathBrainRepo} on the Brain framework~\cite{BrainFramework}, produced the statements, proofs, computations and text of this paper under the author's direction. Other instances of Claude Sonnet 5.6 checked the proofs, and a further one that had not written the draft read the proofs and the cited work before release. There has been no independent review by a mathematician. The author set the research direction. The author takes full responsibility for the content.
+
+\begin{thebibliography}{99}
+\bibitem{vDH03} W.~van Dam and P.~Hayden, Universal entanglement transformations without communication, \emph{Phys. Rev. A} \textbf{67} (2003), 060302.
+\bibitem{LW14} D.~Leung and B.~Wang, Characteristics of universal embezzling families, \emph{Phys. Rev. A} \textbf{90} (2014), 042331.
+\bibitem{LTW13} D.~Leung, B.~Toner and J.~Watrous, Coherent state exchange in multi-prover quantum interactive proof systems, \emph{Chicago J. Theoret. Comput. Sci.} (2013), article 11; arXiv:0804.4118.
+\bibitem{ZTG24} E.~Zanoni, T.~Theurer and G.~Gour, Complete characterization of entanglement embezzlement, \emph{Quantum} \textbf{8} (2024), 1368.
+\bibitem{vLSWW24} L.~van Luijk, A.~Stottmeister, R.~F.~Werner and H.~Wilming, Embezzlement of entanglement, quantum fields, and the classification of von Neumann algebras, arXiv:2401.07299.
+\bibitem{KOPAI26} M.~Karjula, T.~Ojanen, K.~P\"oyh\"onen, T.~Ala-Nissila and M.~N.~Ivaki, Universal entanglement embezzlement and divergent nonlocal magic from generic local chaotic quantum evolution, arXiv:2609.18691.
+\bibitem{ZLC26} S.-X.~Zhang, S.~Liu and Y.-Q.~Chen, Entanglement embezzlement from diffusive hydrodynamics, arXiv:2609.26362.
+\bibitem{YQ10} H.~Yao and X.-L.~Qi, Entanglement entropy and entanglement spectrum of the Kitaev model, \emph{Phys. Rev. Lett.} \textbf{105} (2010), 080501.
+\bibitem{dBJKV19} J.~de Boer, J.~J\"arvel\"a and E.~Keski-Vakkuri, Aspects of capacity of entanglement, \emph{Phys. Rev. D} \textbf{99} (2019), 066012.
+\bibitem{RW15} D.~Reeb and M.~M.~Wolf, Tight bound on relative entropy by entropy difference, \emph{IEEE Trans. Inform. Theory} \textbf{61} (2015), 1458--1473.
+\bibitem{SP90} G.~S.~Summy and D.~T.~Pegg, Phase optimized quantum states of light, \emph{Opt. Commun.} \textbf{77} (1990), 75--79.
+\bibitem{BW00} D.~W.~Berry and H.~M.~Wiseman, Optimal states and almost optimal adaptive measurements for quantum interferometry, \emph{Phys. Rev. Lett.} \textbf{85} (2000), 5098--5101.
+\bibitem{BC02} C.~Badea and G.~Cassier, Constrained von Neumann inequalities, \emph{Adv. Math.} \textbf{166} (2002), 260--297, \url{https://arxiv.org/abs/math/0501152}.
+\bibitem{HdlH92} U.~Haagerup and P.~de la Harpe, The numerical radius of a nilpotent operator on a Hilbert space, \emph{Proc. Amer. Math. Soc.} \textbf{115} (1992), 371--379, \url{https://doi.org/10.1090/S0002-9939-1992-1072339-6}.
+\bibitem{Sie26} P. Sierant, \emph{Exact quantification of nonlocal magic}, arXiv:2608.28563, 2026.
+\bibitem{AST26} S. Aditya, P. Sierant and X. Turkeshi, \emph{Nonlocal magic spreading in many-body quantum dynamics: from chaotic evolution to quasi-particle picture in integrable models}, arXiv:2609.20951, 2026.
+\bibitem{MathBrainRepo} Y. Shmalo, \emph{Math research brain}, public description of the method, 2026. \url{https://github.com/yspennstate/math-brain-public}
+\bibitem{MathBrainPaper} Y. Shmalo, \emph{Math Brain: shared, auditable memory for multi-agent mathematical research}, 2026. \url{https://doi.org/10.5281/zenodo.24156239}, \url{https://github.com/yspennstate/math-brain-shared-auditable-memory}
+\bibitem{BrainFramework} Y. Shmalo, \emph{Brain Framework}, public description of the method, 2026. \url{https://github.com/yspennstate/brain-framework-public}
+\end{thebibliography}
+
+\clearpage
+\section*{Table of notation}\label{sec:notation}
+Letters that live inside one proof or remark are defined there and are not listed.
+\ifdefined\pdflinkmargin\pdflinkmargin=0pt\fi
+\renewcommand{\arraystretch}{1.3}%
+\begin{longtable}{p{0.19\linewidth}p{0.47\linewidth}p{0.1\linewidth}p{0.1\linewidth}}
+\toprule
+Symbol & Meaning & Section & Defined\\
+\midrule
+\endhead
+$\xi$, $n$ & shared state (catalyst) and its Schmidt rank & \S\ref{sec:intro} & \hyperref[def:xi]{p.~\pageref*{def:xi}}\\
+$\varphi_\mu$, $\mu_j$, $m$ & target state, its Schmidt probabilities and rank & \S\ref{sec:intro} & \hyperref[def:target]{p.~\pageref*{def:target}}\\
+$U$, $V$, $F(\xi,\mu)$ & local unitaries and the best overlap & \S\ref{sec:intro} & \hyperref[def:F]{p.~\pageref*{def:F}}\\
+$F^*(n,\mu)$, $F^*(n,m)$ & best overlap over all shared states of rank at most $n$ & \S\ref{sec:intro} & \hyperref[def:Fstar]{p.~\pageref*{def:Fstar}}\\
+$T_n$ & the matrix $(T_nv)_r=v_{\lceil r/m\rceil}/\sqrt m$ & \S\ref{sec:intro} & \hyperref[def:Tn]{p.~\pageref*{def:Tn}}\\
+$\beta$, $\theta$ & $m^{-1/2}$ and the root of \eqref{eq:theta} & \S\ref{sec:intro} & \hyperref[def:beta]{p.~\pageref*{def:beta}}\\
+$\xi_n$ & shared state of rank at most $n$ in a family & \S\ref{sec:intro} & \hyperref[def:xin]{p.~\pageref*{def:xin}}\\
+$p_i$, $\ell$, $c_n$ & window state, $\ln n+4$ and its normalisation & \S\ref{sec:intro} & \hyperref[def:window]{p.~\pageref*{def:window}}\\
+$S$ & mean of $-\ln\mu_j$, the entropy of the target & \S\ref{sec:intro} & \hyperref[def:S]{p.~\pageref*{def:S}}\\
+$V$ & variance of $-\ln\mu_j$ & \S\ref{sec:intro} & \hyperref[def:Vvar]{p.~\pageref*{def:Vvar}}\\
+$f$, $C_f(n)$ & generating function of a regular family and $\sum_{i\le n}f(i)^2$ & \S\ref{sec:intro} & \hyperref[def:f]{p.~\pageref*{def:f}}\\
+$C$ & capacity of entanglement of the shared state & \S\ref{sec:intro} & \hyperref[def:capC]{p.~\pageref*{def:capC}}\\
+$h$ & the distance $\sqrt{2(1-F)}$ & \S\ref{sec:intro} & \hyperref[def:h]{p.~\pageref*{def:h}}\\
+$\alpha_r$, $\beta_r$ & Schmidt coefficients of $\xi\otimes|11\rangle$ and $\xi\otimes\varphi_\mu$ & \S\ref{sec:matrix} & \hyperref[def:alphabeta]{p.~\pageref*{def:alphabeta}}\\
+$H_n$ & the symmetric part $(T_n+T_n^*)/2$ & \S\ref{sec:matrix} & \hyperref[def:Hn]{p.~\pageref*{def:Hn}}\\
+$v_i$ & Schmidt coefficients of $\xi$ in decreasing order & \S\ref{sec:matrix} & \hyperref[def:v]{p.~\pageref*{def:v}}\\
+$K$, $L_k$, $u_k$ & $n=m^K$, the levels and their normalised indicators & \S\ref{sec:exact} & \hyperref[def:levels]{p.~\pageref*{def:levels}}\\
+$J_K$, $W$ & the level chain and the span of the $u_k$ & \S\ref{sec:exact} & \hyperref[def:JK]{p.~\pageref*{def:JK}}\\
+$\lambda$, $x_k$ & eigenvalue and level amplitudes of $J_K$ & \S\ref{sec:exact} & \hyperref[def:xk]{p.~\pageref*{def:xk}}\\
+$\Delta$, $B$, $\mathcal N$ & defect of $T_n$, backward shift and the space it is restricted to & \S\ref{sec:exact} & \hyperref[def:shift]{p.~\pageref*{def:shift}}\\
+$y$, $c_j$ & $\ln r+2$ and $-\ln\mu_j$ & \S\ref{sec:universal} & \hyperref[def:y]{p.~\pageref*{def:y}}\\
+$x_r$, $\sigma_r$ & rank by rank displacement and $-\ln\beta_r^2$ & \S\ref{sec:universal} & \hyperref[def:xr]{p.~\pageref*{def:xr}}\\
+$w$, $J(w)$, $u$ & window density in $u=\ln i/\ln n$ and its Fisher information & \S\ref{sec:universal} & \hyperref[def:wdens]{p.~\pageref*{def:wdens}}\\
+$u_i$ & van der Corput sequence in base $2$ (in Section~\ref{sec:regular} only) & \S\ref{sec:regular} & \hyperref[def:vdc]{p.~\pageref*{def:vdc}}\\
+$x_i$, $g(i)$ & $\ln(1/u_i)+2$ and the frozen window $u_i^{-1/2}\sin(\pi x_i/\ell)$ & \S\ref{sec:regular} & \hyperref[def:freeze]{p.~\pageref*{def:freeze}}\\
+$a_r$, $b_r$, $H$, $D$ & squared coefficients, Shannon \mbox{entropy} and relative \mbox{entropy} & \S\ref{sec:capacity} & \hyperref[def:entropies]{p.~\pageref*{def:entropies}}\\
+\bottomrule
+\end{longtable}
+
+\end{document}
