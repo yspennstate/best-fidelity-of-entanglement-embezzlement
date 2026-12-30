@@ -25,10 +25,10 @@
 \begin{document}
 
 \begin{abstract}
-Two parties who share a suitable entangled state can create new entangled pairs from it by local unitaries, returning the shared state almost unchanged. For a maximally entangled target of rank $m$ and a shared state of Schmidt rank $n$ we find the best fidelity exactly: $1-F=\pi^2\ln^2m/(2\ln^2n)$ to leading order. One shared state, that of van Dam and Hayden multiplied by a sine window in $\ln i$, reaches $\pi^2S^2/(2\ln^2n)$ for every target of entanglement entropy $S$. Leung and Wang asked whether universal families with error of order $1/\ln^2n$ exist. They do. A regular family, whose coefficients are the first $n$ values of one decreasing function, cannot do better than $S/(2\ln n)$ on maximally entangled targets for infinitely many $n$, and we give one that attains this. The obstruction is the decreasing order: one sequence that is not decreasing reaches order $1/\ln^2n$ for every $n$. We also bound the error from below by the capacity of entanglement of the shared state.
+Two parties who share a suitable entangled state can create new entangled pairs from it by local unitaries, returning the shared state almost unchanged. Y.~Wang has recently shown that for shared states of Schmidt rank $n$ the smallest error $1-F$ for a target of entanglement entropy $S$ is $\pi^2S^2/(2\ln^2n)$ to leading order, that one family of shared states attains this for all targets, and that regular families, whose coefficients are the first $n$ values of one decreasing function, can do no better than order $1/\ln n$, with sharp constant $S/2$. We give proofs of the rate for maximally entangled targets, of the universal state and of the bound for regular families on these targets, and add the following. For a maximally entangled target of rank $m$ and $n=m^K$ the best fidelity is $\cos\theta$, where $\theta$ solves an explicit equation, and this gives the next term of the rate. The obstruction for regular families is the decreasing order: one nested sequence that is not decreasing reaches order $1/\ln^2n$ for every $n$. The error is also bounded from below by the capacity of entanglement of the shared state.
 \end{abstract}
 
-\date{29 December 2026}
+\date{30 December 2026}
 \maketitle
 \thispagestyle{plain}
 
@@ -46,16 +46,19 @@ where the local spaces are taken as large as needed. Write $F^*(n,\mu)$ for the 
 \subsection*{What was known}
 The state of van Dam and Hayden has Schmidt coefficients proportional to $1/\sqrt i$ and satisfies $F\ge1-\ln m/\ln n$ for every target of rank $m$. They also noted that Fannes' inequality forces the error to be at least of order $1/\ln n$ in trace distance, which is order $1/\ln^2n$ for $1-F$. Leung and Wang~\cite{LW14} recorded a construction of Harrow and Shor, a superposition with sine weights as in the coherent state exchange of~\cite{LTW13}, that reaches $1-\pi^2/(2\log_2^2n)$ for one fixed target. For one ebit the order $1/\ln^2n$ cannot be improved: following van Dam and Hayden, Leung, Toner and Watrous~\cite{LTW13} showed that without communication a game that asks for one ebit is won with probability at most $1-1/(32\log^2(3d))$, where $d$ is the dimension of the shared state, and noted that the sine weights attain this rate. Call a family of shared states \emph{regular} if its Schmidt coefficients are $f(i)$ up to normalisation, with $f$ decreasing and independent of $n$. They left open whether some regular or general universal family reaches $1-F=O(1/\log^2n)$. Universal families arising from chaotic evolution are studied in~\cite{KOPAI26}, and the best fidelity for the Schmidt spectra of particular many body states in~\cite{ZLC26,vLSWW24}. When classical communication is allowed, the families that embezzle every target were characterised through their Schmidt coefficients by Zanoni, Theurer and Gour~\cite[Theorem~6]{ZTG24}; Sierant~\cite{Sie26} relates the property to nonlocal magic, see also~\cite{AST26}.
 
-\subsection*{Results}
+Most of the questions about rates were then settled by Y.~Wang in Part~VII of a manuscript deposited on 21 December 2026~\cite{Wang26}. Wang measures the error by $1-F^2$, which is $2(1-F)$ to leading order. In the notation used here, \cite[Theorem~120]{Wang26} reduces the best fidelity for a maximally entangled target to a variational problem equivalent to Lemma~\ref{lem:matrix}; \cite[Theorem~121]{Wang26} gives $1-F^*(n,m)=\pi^2\ln^2m/(2\ln^2n)$ to leading order; and \cite[Theorem~122]{Wang26} gives a family of states, sine weights in $\ln i$, reaching $\pi^2S^2/(2\ln^2n)$ for every target, shows that no state of Schmidt rank $n$ does better, even with classical communication, and shows that for every fixed entangled target the best constant of a regular family is $S/2$ in $(1-F)\ln n$, attained by one family for all targets. This answers the question of Leung and Wang.
 
-\begin{thm}[the exact optimum]\label{thm:exact}
+\subsection*{Results}
+The rates in Theorems~\ref{thm:rate}, \ref{thm:universal} and~\ref{thm:regular} are due to Y.~Wang~\cite{Wang26}. What this paper adds is the equation~\eqref{eq:theta} and the next term in Theorem~\ref{thm:rate}, Proposition~\ref{prop:nested}, the inequality~\eqref{eq:cap}, and the readings of Remark~\ref{rem:shift} and Section~\ref{sec:exp}.
+
+\begin{thm}[the exact optimum; eigenvalue form in {\cite[Theorem~120]{Wang26}}]\label{thm:exact}
 Let $(T_nv)_r=v_{\lceil r/m\rceil}/\sqrt m$ for $v\in\R^n$ and $1\le r\le n$.\phantomsection\label{def:Tn} Then $F^*(n,m)$ is the largest eigenvalue of $(T_n+T_n^*)/2$. \phantomsection\label{def:beta}If $n=m^K$, then $F^*(n,m)=\cos\theta$, where $\theta$ is the smallest positive solution of
 \begin{equation}\label{eq:theta}
 2(\cos\theta-\beta)\sin(K+1)\theta=(1-\beta^2)\sin K\theta,\qquad\beta=m^{-1/2}.
 \end{equation}
 \end{thm}
 
-\begin{thm}[the sharp rate]\label{thm:rate}
+\begin{thm}[the sharp rate, {\cite[Theorem~121]{Wang26}}, and its next term]\label{thm:rate}
 As $n\to\infty$,
 \[
 1-F^*(n,m)=\frac{\pi^2\ln^2m}{2\ln^2n}\,\bigl(1+o(1)\bigr).
@@ -63,7 +66,7 @@ As $n\to\infty$,
 For $n=m^K$ one has $F^*(n,m)=\cos\bigl(\pi/(K+2/(1-\beta))\bigr)+O(K^{-5})$.
 \end{thm}
 
-\begin{thm}[one state for every target]\label{thm:universal}
+\begin{thm}[one state for every target, cf.~{\cite[Theorem~122]{Wang26}}]\label{thm:universal}
 Put $\ell=\ln n+4$ and let $\xi_n=\sum_{i\le n}\sqrt{p_i}\,|ii\rangle$ with\phantomsection\label{def:xin}
 \begin{equation}\label{eq:window}
 p_i=\frac{c_n}{i}\,\sin^2\frac{\pi(\ln i+2)}{\ell},
@@ -74,7 +77,7 @@ where $c_n$ makes $\sum p_i=1$. For every target $\mu$ of finite rank, with entr
 \]
 \end{thm}
 
-\begin{thm}[regular families]\label{thm:regular}
+\begin{thm}[regular families, {\cite[Theorem~122]{Wang26}}]\label{thm:regular}
 Let $f$ be a decreasing positive function on the positive integers, $C_f(n)=\sum_{i\le n}f(i)^2$\phantomsection\label{def:f}, and let $\xi_n$ have Schmidt coefficients $f(i)/\sqrt{C_f(n)}$, $i\le n$. For every maximally entangled target $\mu$ of rank $m\ge2$, with $S=\ln m$,
 \[
 \limsup_{n\to\infty}\,\bigl(1-F(\xi_n,\mu)\bigr)\ln n\ge\frac S2 .
@@ -90,7 +93,7 @@ S\le2h\Bigl(\sqrt{C+V+S^2/4}+\tfrac54\Bigr)+h^2 .
 In particular $1-F\ge(1+o(1))\,S^2/(8C)$ when $C\to\infty$, and $1-F^*(n,\mu)\ge(1+o(1))\,S^2/(2\ln^2n)$.
 \end{thm}
 
-For a maximally entangled target, $S=\ln m$, Theorems~\ref{thm:rate} and~\ref{thm:universal} agree, so the single state~\eqref{eq:window} is asymptotically optimal for all of them at once. For one ebit the error $\pi^2/(2\log_2^2n)$ was already reached by the construction of Harrow and Shor, and the order $1/\ln^2n$ was known to be best possible by the argument of van Dam and Hayden, made explicit in~\cite{LTW13}. What is new is that the constant $\pi^2/2$ is best possible, so their state is asymptotically optimal. In practical terms, to borrow one ebit with $1-F=0.01$ the optimal state needs $16$ qubits on each side, while $1/i$ needs about $57$; for $1-F=10^{-4}$ the numbers are $216$ and about $5700$.
+For a maximally entangled target, $S=\ln m$, Theorems~\ref{thm:rate} and~\ref{thm:universal} agree, so the single state~\eqref{eq:window} is asymptotically optimal for all of them at once. For one ebit the error $\pi^2/(2\log_2^2n)$ was already reached by the construction of Harrow and Shor, and the order $1/\ln^2n$ was known to be best possible by the argument of van Dam and Hayden, made explicit in~\cite{LTW13}. That the constant $\pi^2/2$ cannot be lowered is part of~\cite[Theorems~121 and~122]{Wang26}. In practical terms, to borrow one ebit with $1-F=0.01$ the optimal state needs $16$ qubits on each side, while $1/i$ needs about $57$; for $1-F=10^{-4}$ the numbers are $216$ and about $5700$.
 
 \medskip
 \begin{center}
@@ -100,7 +103,7 @@ shared state & target & error $1-F$ & proof\\
 \midrule
 best of rank $n$ & flat, rank $m$ & $\pi^2\ln^2m/(2\ln^2n)$ & \S\S\ref{sec:exact}, \ref{sec:rate}\\
 one sine window & any, entropy $S$ & $\pi^2S^2/(2\ln^2n)$ & \S\ref{sec:universal}\\
-any regular family & flat, entropy $S$ & $\ge S/(2\ln n)$ i.o., sharp & \S\ref{sec:regular}\\
+any regular family & flat, entropy $S$ & $\ge S/(2\ln n)$ i.o., sharp \cite{Wang26} & \S\ref{sec:regular}\\
 one nested sequence & any & $O(1/\ln^2n)$ & \S\ref{sec:regular}\\
 any state, capacity $C$ & any, entropy $S$ & at least $S^2/(8C)$ & \S\ref{sec:capacity}\\
 \bottomrule
@@ -123,6 +126,8 @@ If $v_1\ge\cdots\ge v_n\ge0$ are the Schmidt coefficients of $\xi$\phantomsectio
 \begin{lem}\label{lem:matrix}
 $F^*(n,m)$ is the largest eigenvalue of $H_n=(T_n+T_n^*)/2$.\phantomsection\label{def:Hn}
 \end{lem}
+
+This is the case of certain success in~\cite[Theorem~120]{Wang26}, stated there as a maximisation over unit vectors; we give a proof by rearrangement.
 
 \begin{proof}
 Here $\beta_r=v_{\lceil r/m\rceil}/\sqrt m=(T_nv)_r$ for $r\le n$, so $F(\xi,\mu)=\langle v,T_nv\rangle=\langle v,H_nv\rangle$ for the decreasing unit vector $v$. Now let $w\ge0$ be any unit vector in $\R^n$ and $v$ its decreasing rearrangement. By the rearrangement inequality, $\sum_{r\le n}w_r(T_nw)_r\le\sum_{r\le n}v_r\,u_r$, where $u$ is the decreasing rearrangement of $(T_nw)_1,\dots,(T_nw)_n$. These $n$ numbers are among the entries $w_i/\sqrt m$, each taken at most $m$ times, so $u_r\le v_{\lceil r/m\rceil}/\sqrt m$. Hence $\langle w,T_nw\rangle\le\langle v,T_nv\rangle$. The matrix $H_n$ has nonnegative entries, so its largest eigenvalue is the maximum of $\langle w,H_nw\rangle$ over such $w$.
@@ -303,7 +308,7 @@ S=\sum(b-a)(f-H(r))-D(b\|r)+D(a\|r).
 Since $\sum(\sqrt a-\sqrt b)^2=2(1-F)=h^2$ and $(\sqrt a+\sqrt b)^2\le4r$, Cauchy--Schwarz bounds the sum by $2h\sqrt{\operatorname{Var}_r f}$. The two relative entropies are nonnegative and at most $\chi^2(a\|r)=\sum(a-b)^2/(2(a+b))\le h^2$. It remains to bound $\operatorname{Var}_rf\le\mathbb E_r(f-c)^2$ with $c=(H(a)+H(b))/2$, which is the average of $\mathbb E_a(f-c)^2$ and $\mathbb E_b(f-c)^2$. Write $f=-\ln a-\ln(r/a)$. Since $\ln^2\bigl((1+t)/2\bigr)\le\ln^22+t$ for $t\ge0$, we have $\mathbb E_a\ln^2(r/a)\le\ln^22+1<25/16$. Also $\operatorname{Var}_a(-\ln a)=C$ and $\operatorname{Var}_b(-\ln b)=C+V$. The triangle inequality gives $\mathbb E_a(f-c)^2\le(\sqrt{C+S^2/4}+5/4)^2$ and the same with $C+V$ for $b$. This proves~\eqref{eq:cap}. If $h$ does not tend to $0$, both consequences are clear, as $1-F=h^2/2$ stays away from zero; bounded $C$ forces this by~\eqref{eq:cap}. If $h\to0$, \eqref{eq:cap} gives $h\ge(1+o(1))S/(2\sqrt C)$, so $1-F\ge(1+o(1))S^2/(8C)$. For the second, a state of Schmidt rank $n$ has $C\le\frac14\ln^2(n-1)+1$~\cite{RW15}.
 \end{proof}
 
-So a family of states can only be embezzling if its capacity of entanglement diverges, and to borrow $S$ nats with error $1-F$ one needs $C\ge S^2/(8(1-F))$. For the window state $C$ grows like $(1/12-1/(2\pi^2))\ln^2n$, and the bound is within a factor $1.3$ of the truth (Figures~\ref{fig:capacity} and~\ref{fig:capacitygrowth}).
+The last bound of Theorem~\ref{thm:capacity} is weaker than~\cite[Theorem~122]{Wang26}, which has an extra factor $\pi^2$; the inequality~\eqref{eq:cap} applies to each shared state separately. So a family of states can only be embezzling if its capacity of entanglement diverges, and to borrow $S$ nats with error $1-F$ one needs $C\ge S^2/(8(1-F))$. For the window state $C$ grows like $(1/12-1/(2\pi^2))\ln^2n$, and the bound is within a factor $1.3$ of the truth (Figures~\ref{fig:capacity} and~\ref{fig:capacitygrowth}).
 
 \fig{capacity}{Random and structured shared states, one ebit: the distance $h$ against the variance of surprisal $W$ of the mean spectrum, and the bound $h\ge\sqrt{W+S}-\sqrt W$.}
 \fig{capacitygrowth}{Capacity divided by $\ln^2n$. The dashed lines are the limits $1/12$ and $1/12-1/(2\pi^2)$.}
@@ -345,10 +350,8 @@ The programs \emph{exact.py}, \emph{universal.py}, \emph{huge.py} and \emph{regu
 \section{Open problems}\label{sec:open}
 
 \begin{enumerate}
-\item Is $1-F^*(n,\mu)=(1+o(1))\,\pi^2S^2/(2\ln^2n)$ for every target $\mu$ of finite rank? Theorem~\ref{thm:universal} gives the upper bound and Theorem~\ref{thm:capacity} gives $S^2/(2\ln^2n)$ from below. The factor $\pi^2$ is lost because the proof of the latter uses only the mean and variance of the surprisal. Numerically, alternating between the ordering of the products $v_i\sqrt{\mu_j}$ and the top eigenvector of the resulting matrix finds much better states than~\eqref{eq:window} at finite $n$: for $\mu=(0.8,0.2)$ and $n=2^{13}$ the error is $0.0048$ against $0.0155$. Along $n=2^9,2^{11},\dots,2^{17}$ the increments of $\bigl(\pi^2S^2/(2(1-F))\bigr)^{1/2}$ per unit of $\ln n$ for the states found are $1.19$, $1.15$, $1.12$, $1.10$, where the value $1$ corresponds to the constant $\pi^2S^2/2$.
+\item What is the term after $\pi^2S^2/(2\ln^2n)$ in $1-F^*(n,\mu)$ for a target that is not maximally entangled? For a maximally entangled target and $n=m^K$, Theorem~\ref{thm:rate} shows that the length $K$ is replaced by $K+2/(1-\beta)$. The proof of Theorem~\ref{thm:universal} does not see this term, because its remainders near the two ends of the spectrum are already of order $\ell^{-3}$ or larger. Numerically, alternating between the ordering of the products $v_i\sqrt{\mu_j}$ and the top eigenvector of the resulting matrix finds much better states than~\eqref{eq:window} at finite $n$: for $\mu=(0.8,0.2)$ and $n=2^{13}$ the error is $0.0048$ against $0.0155$. Along $n=2^9,2^{11},\dots,2^{17}$ the increments of $\bigl(\pi^2S^2/(2(1-F))\bigr)^{1/2}$ per unit of $\ln n$ for the states found are $1.19$, $1.15$, $1.12$, $1.10$, where the value $1$ corresponds to the constant $\pi^2S^2/2$.
 \item Is there a closed form for $F^*(n,\mu)$ when $\mu$ has two different eigenvalues? The levels of Section~\ref{sec:exact} need all of them equal, so that $T_n$ maps a level to the next one.
-\item Does the bound $S/(2\ln n)$ for regular families hold for every target of finite rank? The proof uses that for $n=m^k$ the first $n$ ranks of the product are those with $i\le m^{k-1}$, whatever $f$ is. For unequal $\mu_j$ the cut depends on $f$.
-\item Does classical communication improve the constant $\pi^2/2$? The identity~\eqref{eq:vn} holds for local unitaries only.
 \item What is the best universal family for three or more parties? There is no Schmidt decomposition to replace~\eqref{eq:vn}.
 \end{enumerate}
 
@@ -374,10 +377,11 @@ The author holds equity in Convex Nexus Capital and has a management role at Con
 \begingroup\large
 \section*{Declaration of generative AI}\par
 \endgroup
-This paper is part of a broader research project on AI proving mathematical problems. The task and the first embezzling family are due to van Dam and Hayden~\cite{vDH03}; the sine weights go back to Harrow and Shor and to Leung, Toner and Watrous~\cite{LTW13}; the question on universal families answered here was left open by Leung and Wang~\cite{LW14}; the capacity bound uses an inequality of Reeb and Wolf~\cite{RW15}. The sequence in Proposition~\ref{prop:nested} and the outline of its proof were proposed by an agent running Claude Opus 5.6 (Anthropic). Agents running Claude Sonnet 5.6 (Anthropic), working through Math Brain~\cite{MathBrainPaper,MathBrainRepo} on the Brain framework~\cite{BrainFramework}, produced the statements, proofs, computations and text of this paper under the author's direction. Other instances of Claude Sonnet 5.6 checked the proofs, and a further one that had not written the draft read the proofs and the cited work before release. There has been no independent review by a mathematician. The author set the research direction. The author takes full responsibility for the content.
+This paper is part of a broader research project on AI proving mathematical problems. The task and the first embezzling family are due to van Dam and Hayden~\cite{vDH03}; the sine weights go back to Harrow and Shor and to Leung, Toner and Watrous~\cite{LTW13}; the question on universal families was left open by Leung and Wang~\cite{LW14} and answered by Y.~Wang~\cite{Wang26}, to whom the rates of Theorems~\ref{thm:rate}, \ref{thm:universal} and~\ref{thm:regular} are due; the capacity bound uses an inequality of Reeb and Wolf~\cite{RW15}. The sequence in Proposition~\ref{prop:nested} and the outline of its proof were proposed by an agent running Claude Opus 5.6 (Anthropic). Agents running Claude Sonnet 5.6 (Anthropic), working through Math Brain~\cite{MathBrainPaper,MathBrainRepo} on the Brain framework~\cite{BrainFramework}, produced the statements, proofs, computations and text of this paper under the author's direction. Other instances of Claude Sonnet 5.6 checked the proofs, and a further one that had not written the draft read the proofs and the cited work before release. There has been no independent review by a mathematician. The author set the research direction. The author takes full responsibility for the content.
 
 \begin{thebibliography}{99}
 \bibitem{vDH03} W.~van Dam and P.~Hayden, Universal entanglement transformations without communication, \emph{Phys. Rev. A} \textbf{67} (2003), 060302.
+\bibitem{Wang26} Y.~Wang, \emph{Shared entanglement in quantum networks: communication, secrecy, conversion, and borrowing}, Zenodo, 21 December 2026. \url{https://doi.org/10.5281/zenodo.25471464}
 \bibitem{LW14} D.~Leung and B.~Wang, Characteristics of universal embezzling families, \emph{Phys. Rev. A} \textbf{90} (2014), 042331.
 \bibitem{LTW13} D.~Leung, B.~Toner and J.~Watrous, Coherent state exchange in multi-prover quantum interactive proof systems, \emph{Chicago J. Theoret. Comput. Sci.} (2013), article 11; arXiv:0804.4118.
 \bibitem{ZTG24} E.~Zanoni, T.~Theurer and G.~Gour, Complete characterization of entanglement embezzlement, \emph{Quantum} \textbf{8} (2024), 1368.
