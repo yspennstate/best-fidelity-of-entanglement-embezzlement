@@ -1,5 +1,7 @@
 # The best fidelity of entanglement embezzlement
 
+Paper: [main.pdf](main.pdf)
+
 Paper and programs.
 
 - main.tex, main.pdf: the paper.
