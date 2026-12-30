@@ -49,7 +49,7 @@ The state of van Dam and Hayden has Schmidt coefficients proportional to $1/\sqr
 Most of the questions about rates were then settled by Y.~Wang in Part~VII of a manuscript deposited on 21 December 2026~\cite{Wang26}. Wang measures the error by $1-F^2$, which is $2(1-F)$ to leading order. In the notation used here, \cite[Theorem~120]{Wang26} reduces the best fidelity for a maximally entangled target to a variational problem equivalent to Lemma~\ref{lem:matrix}; \cite[Theorem~121]{Wang26} gives $1-F^*(n,m)=\pi^2\ln^2m/(2\ln^2n)$ to leading order; and \cite[Theorem~122]{Wang26} gives a family of states, sine weights in $\ln i$, reaching $\pi^2S^2/(2\ln^2n)$ for every target, shows that no state of Schmidt rank $n$ does better, even with classical communication, and shows that for every fixed entangled target the best constant of a regular family is $S/2$ in $(1-F)\ln n$, attained by one family for all targets. The proof of \cite[Theorem~121]{Wang26} also contains, in its display~(E15), the exact equation~\eqref{eq:theta} and the expansion of the error in which $K$ is replaced by $K+2/(1-\beta)$. This answers the question of Leung and Wang.
 
 \subsection*{Results}
-Theorems~\ref{thm:exact} to~\ref{thm:regular} are due to Y.~Wang~\cite{Wang26}; the proofs given here are our own. What this paper adds is Proposition~\ref{prop:nested}, the inequality~\eqref{eq:cap}, and the readings of Remark~\ref{rem:shift} and Section~\ref{sec:exp}.
+Theorems~\ref{thm:exact} to~\ref{thm:regular} are due to Y.~Wang~\cite{Wang26}; the proofs given here are our own. What this paper adds is Proposition~\ref{prop:nested}, the inequality~\eqref{eq:cap}, and the readings of Remark~\ref{rem:shift} and Section~\ref{sec:exp}. A statement stronger than Proposition~\ref{prop:nested}, one nested sequence with the constant of Theorem~\ref{thm:universal}, is~\cite[Theorem~3]{ShLocc}; the proof given here is shorter and yields only the order.
 
 \begin{thm}[the exact optimum, {\cite[Theorem~120 and (E15)]{Wang26}}]\label{thm:exact}
 Let $(T_nv)_r=v_{\lceil r/m\rceil}/\sqrt m$ for $v\in\R^n$ and $1\le r\le n$.\phantomsection\label{def:Tn} Then $F^*(n,m)$ is the largest eigenvalue of $(T_n+T_n^*)/2$. \phantomsection\label{def:beta}If $n=m^K$, then $F^*(n,m)=\cos\theta$, where $\theta$ is the smallest positive solution of
@@ -268,6 +268,8 @@ The same computation for the state of van Dam and Hayden, $f(i)^2=1/i$, gives $(
 
 \subsection*{The order, not the independence of $n$, is what costs}
 
+\cite[Theorem~3]{ShLocc} gives one nested sequence with $1-F=(1+o(1))\,\pi^2S^2/(2\ln^2n)$, which is more than the next proposition states. The proof below is shorter.
+
 Call a family \emph{nested} if its coefficients are, up to normalisation, the first $n$ values of one positive sequence $f$. Regular families are the nested families with $f$ decreasing. Without that condition the lower bound is false. Let $u_i$ be the van der Corput sequence in base $2$\phantomsection\label{def:vdc}: if $i=\sum_pb_p2^p$ with digits $b_p$, then $u_i=\sum_pb_p2^{-p-1}$.
 
 \begin{prop}\label{prop:nested}
@@ -397,6 +399,7 @@ This paper is part of a broader research project on AI proving mathematical prob
 \bibitem{HdlH92} U.~Haagerup and P.~de la Harpe, The numerical radius of a nilpotent operator on a Hilbert space, \emph{Proc. Amer. Math. Soc.} \textbf{115} (1992), 371--379, \url{https://doi.org/10.1090/S0002-9939-1992-1072339-6}.
 \bibitem{Sie26} P. Sierant, \emph{Exact quantification of nonlocal magic}, arXiv:2608.28563, 2026.
 \bibitem{AST26} S. Aditya, P. Sierant and X. Turkeshi, \emph{Nonlocal magic spreading in many-body quantum dynamics: from chaotic evolution to quasi-particle picture in integrable models}, arXiv:2609.20951, 2026.
+\bibitem{ShLocc} Y.~Shmalo, \emph{Classical communication does not help embezzlement}, preprint, 2026. \url{https://github.com/yspennstate/classical-communication-does-not-help-embezzlement}
 \bibitem{MathBrainRepo} Y. Shmalo, \emph{Math research brain}, public description of the method, 2026. \url{https://github.com/yspennstate/math-brain-public}
 \bibitem{MathBrainPaper} Y. Shmalo, \emph{Math Brain: shared, auditable memory for multi-agent mathematical research}, 2026. \url{https://doi.org/10.5281/zenodo.24156239}, \url{https://github.com/yspennstate/math-brain-shared-auditable-memory}
 \bibitem{BrainFramework} Y. Shmalo, \emph{Brain Framework}, public description of the method, 2026. \url{https://github.com/yspennstate/brain-framework-public}
