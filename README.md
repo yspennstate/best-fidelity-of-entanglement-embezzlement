@@ -6,7 +6,7 @@ Paper and programs.
 
 ## Prior work
 
-The sharp rate, a universal family for all targets with the matching lower bound, and the sharp constant for regular families are due to Yian Wang, Shared entanglement in quantum networks, Zenodo, 21 December 2026, https://doi.org/10.5281/zenodo.25471464 (Theorems 121 and 122). The paper here adds an exact equation for the best fidelity at n = m^K with the next term of the rate, a nested family of order 1/ln^2 n, and a lower bound through the capacity of entanglement.
+The exact equation for the best fidelity at n = m^K with its next term, the sharp rate, a universal family for all targets with the matching lower bound, and the sharp constant for regular families are due to Yian Wang, Shared entanglement in quantum networks, Zenodo, 21 December 2026, https://doi.org/10.5281/zenodo.25471464 (Theorems 120 to 122). The paper here adds a nested family of order 1/ln^2 n, a lower bound through the capacity of entanglement, and readings of the problem as a numerical radius and as a qubit circuit.
 
 - main.tex, main.pdf: the paper.
 - exact.py: the optimal fidelity from the full matrix, from the level chain and from the equation.
