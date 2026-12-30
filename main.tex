@@ -25,7 +25,7 @@
 \begin{document}
 
 \begin{abstract}
-Two parties who share a suitable entangled state can create new entangled pairs from it by local unitaries, returning the shared state almost unchanged. Y.~Wang has recently determined the best fidelity: an exact equation for a maximally entangled target of rank $m$ and $n=m^K$, the rate $1-F=\pi^2S^2/(2\ln^2n)$ for a target of entanglement entropy $S$, one family of states that attains it for all targets, and the sharp bound of order $1/\ln n$ for regular families, whose coefficients are the first $n$ values of one decreasing function. We give proofs of these statements, the last two in the cases stated below, and add the following. The obstruction for regular families is the decreasing order: one nested sequence that is not decreasing reaches order $1/\ln^2n$ for every $n$. The error is bounded from below by the capacity of entanglement of the shared state. At $n=m^K$ the best fidelity is the numerical radius of a truncated backward shift, and for $m=2$ the protocol that attains it is a cyclic shift of qubits.
+Two parties who share a suitable entangled state can create new entangled pairs from it by local unitaries, returning the shared state almost unchanged. Y.~Wang has recently determined the best fidelity: an exact equation for a maximally entangled target of rank $m$ and $n=m^K$, the rate $1-F=\pi^2S^2/(2\ln^2n)$ for a target of entanglement entropy $S$, one family of states that attains it for all targets, and the sharp bound of order $1/\ln n$ for regular families, whose coefficients are the first $n$ values of one decreasing function. The rate, and one family of states that attains it, were also obtained independently by V.~Moldavsky. We give proofs of these statements, the last two in the cases stated below, and add the following. The obstruction for regular families is the decreasing order: one nested sequence that is not decreasing reaches order $1/\ln^2n$ for every $n$. The error is bounded from below by the capacity of entanglement of the shared state. At $n=m^K$ the best fidelity is the numerical radius of a truncated backward shift, and for $m=2$ the protocol that attains it is a cyclic shift of qubits.
 \end{abstract}
 
 \date{30 December 2026}
@@ -48,8 +48,10 @@ The state of van Dam and Hayden has Schmidt coefficients proportional to $1/\sqr
 
 Most of the questions about rates were then settled by Y.~Wang in Part~VII of a manuscript deposited on 21 December 2026~\cite{Wang26}. Wang measures the error by $1-F^2$, which is $2(1-F)$ to leading order. In the notation used here, \cite[Theorem~120]{Wang26} reduces the best fidelity for a maximally entangled target to a variational problem equivalent to Lemma~\ref{lem:matrix}; \cite[Theorem~121]{Wang26} gives $1-F^*(n,m)=\pi^2\ln^2m/(2\ln^2n)$ to leading order; and \cite[Theorem~122]{Wang26} gives a family of states, sine weights in $\ln i$, reaching $\pi^2S^2/(2\ln^2n)$ for every target, shows that no state of Schmidt rank $n$ does better, even with classical communication, and shows that for every fixed entangled target the best constant of a regular family is $S/2$ in $(1-F)\ln n$, attained by one family for all targets. The proof of \cite[Theorem~121]{Wang26} also contains, in its display~(E15), the exact equation~\eqref{eq:theta} and the expansion of the error in which $K$ is replaced by $K+2/(1-\beta)$. This answers the question of Leung and Wang.
 
+Independently, V.~Moldavsky, in a preprint of 22 December 2026~\cite{Mol26}, considered conversion by local isometries between two states whose spectra have at most $d$ entries, $d$ fixed, with a shared state of Schmidt rank at most $n$. The least Euclidean error is $\pi\Delta/\ln n+O(\ln^{-3/2}n)$, uniformly in the two spectra, where $\Delta$ is the difference of their entropies, and one family of sine weights in $\ln i$ attains it for all of them~\cite[Theorem~1.1]{Mol26}. The square of this error is $2(1-F)$, so for a product input this is the rate $1-F=\pi^2S^2/(2\ln^2n)$ with its matching lower bound. The same preprint determines the limiting distribution of $\ln i$ in optimal shared states when $\Delta>0$, and the order of the error for two fixed spectra of equal entropy. For a maximally entangled target of rank $m$ and $n=m^K$ it also writes the best fidelity as the largest eigenvalue of a tridiagonal matrix.
+
 \subsection*{Results}
-Theorems~\ref{thm:exact} to~\ref{thm:regular} are due to Y.~Wang~\cite{Wang26}; the proofs given here are our own. What this paper adds is Proposition~\ref{prop:nested}, the inequality~\eqref{eq:cap}, and the readings of Remark~\ref{rem:shift} and Section~\ref{sec:exp}. A statement stronger than Proposition~\ref{prop:nested}, one nested sequence with the constant of Theorem~\ref{thm:universal}, is~\cite[Theorem~3]{ShLocc}; the proof given here is shorter and yields only the order.
+Theorems~\ref{thm:exact} to~\ref{thm:regular} are due to Y.~Wang~\cite{Wang26}; the rate and the universal family were also obtained by Moldavsky~\cite{Mol26}. The proofs given here are our own. What this paper adds is Proposition~\ref{prop:nested}, the inequality~\eqref{eq:cap}, and the readings of Remark~\ref{rem:shift} and Section~\ref{sec:exp}. A statement stronger than Proposition~\ref{prop:nested}, one nested sequence with the constant of Theorem~\ref{thm:universal}, is~\cite[Theorem~3]{ShLocc}; the proof given here is shorter and yields only the order.
 
 \begin{thm}[the exact optimum, {\cite[Theorem~120 and (E15)]{Wang26}}]\label{thm:exact}
 Let $(T_nv)_r=v_{\lceil r/m\rceil}/\sqrt m$ for $v\in\R^n$ and $1\le r\le n$.\phantomsection\label{def:Tn} Then $F^*(n,m)$ is the largest eigenvalue of $(T_n+T_n^*)/2$. \phantomsection\label{def:beta}If $n=m^K$, then $F^*(n,m)=\cos\theta$, where $\theta$ is the smallest positive solution of
@@ -58,7 +60,7 @@ Let $(T_nv)_r=v_{\lceil r/m\rceil}/\sqrt m$ for $v\in\R^n$ and $1\le r\le n$.\ph
 \end{equation}
 \end{thm}
 
-\begin{thm}[the sharp rate and its next term, {\cite[Theorem~121 and (E15)]{Wang26}}]\label{thm:rate}
+\begin{thm}[the sharp rate and its next term, {\cite[Theorem~121 and (E15)]{Wang26}}; the rate also~{\cite{Mol26}}]\label{thm:rate}
 As $n\to\infty$,
 \[
 1-F^*(n,m)=\frac{\pi^2\ln^2m}{2\ln^2n}\,\bigl(1+o(1)\bigr).
@@ -66,7 +68,7 @@ As $n\to\infty$,
 For $n=m^K$ one has $F^*(n,m)=\cos\bigl(\pi/(K+2/(1-\beta))\bigr)+O(K^{-5})$.
 \end{thm}
 
-\begin{thm}[one state for every target, cf.~{\cite[Theorem~122]{Wang26}}]\label{thm:universal}
+\begin{thm}[one state for every target, cf.~{\cite[Theorem~122]{Wang26}} and~{\cite[Theorem~1.1]{Mol26}}]\label{thm:universal}
 Put $\ell=\ln n+4$ and let $\xi_n=\sum_{i\le n}\sqrt{p_i}\,|ii\rangle$ with\phantomsection\label{def:xin}
 \begin{equation}\label{eq:window}
 p_i=\frac{c_n}{i}\,\sin^2\frac{\pi(\ln i+2)}{\ell},
@@ -93,7 +95,7 @@ S\le2h\Bigl(\sqrt{C+V+S^2/4}+\tfrac54\Bigr)+h^2 .
 In particular $1-F\ge(1+o(1))\,S^2/(8C)$ when $C\to\infty$, and $1-F^*(n,\mu)\ge(1+o(1))\,S^2/(2\ln^2n)$.
 \end{thm}
 
-For a maximally entangled target, $S=\ln m$, Theorems~\ref{thm:rate} and~\ref{thm:universal} agree, so the single state~\eqref{eq:window} is asymptotically optimal for all of them at once. For one ebit the error $\pi^2/(2\log_2^2n)$ was already reached by the construction of Harrow and Shor, and the order $1/\ln^2n$ was known to be best possible by the argument of van Dam and Hayden, made explicit in~\cite{LTW13}. That the constant $\pi^2/2$ cannot be lowered is part of~\cite[Theorems~121 and~122]{Wang26}. In practical terms, to borrow one ebit with $1-F=0.01$ the optimal state needs $16$ qubits on each side, while $1/i$ needs about $57$; for $1-F=10^{-4}$ the numbers are $216$ and about $5700$.
+For a maximally entangled target, $S=\ln m$, Theorems~\ref{thm:rate} and~\ref{thm:universal} agree, so the single state~\eqref{eq:window} is asymptotically optimal for all of them at once. For one ebit the error $\pi^2/(2\log_2^2n)$ was already reached by the construction of Harrow and Shor, and the order $1/\ln^2n$ was known to be best possible by the argument of van Dam and Hayden, made explicit in~\cite{LTW13}. That the constant $\pi^2/2$ cannot be lowered is part of~\cite[Theorems~121 and~122]{Wang26} and of~\cite[Theorem~1.1]{Mol26}. In practical terms, to borrow one ebit with $1-F=0.01$ the optimal state needs $16$ qubits on each side, while $1/i$ needs about $57$; for $1-F=10^{-4}$ the numbers are $216$ and about $5700$.
 
 \medskip
 \begin{center}
@@ -379,12 +381,13 @@ The author holds equity in Convex Nexus Capital and has a management role at Con
 \begingroup\large
 \section*{Declaration of generative AI}\par
 \endgroup
-This paper is part of a broader research project on AI proving mathematical problems. The task and the first embezzling family are due to van Dam and Hayden~\cite{vDH03}; the sine weights go back to Harrow and Shor and to Leung, Toner and Watrous~\cite{LTW13}; the question on universal families was left open by Leung and Wang~\cite{LW14} and answered by Y.~Wang~\cite{Wang26}, to whom Theorems~\ref{thm:exact} to~\ref{thm:regular} are due; the capacity bound uses an inequality of Reeb and Wolf~\cite{RW15}. The sequence in Proposition~\ref{prop:nested} and the outline of its proof were proposed by an agent running Claude Opus 5.6 (Anthropic). Agents running Claude Sonnet 5.6 (Anthropic), working through Math Brain~\cite{MathBrainPaper,MathBrainRepo} on the Brain framework~\cite{BrainFramework}, produced the statements, proofs, computations and text of this paper under the author's direction. Other instances of Claude Sonnet 5.6 checked the proofs, and a further one that had not written the draft read the proofs and the cited work before release. There has been no independent review by a mathematician. The author set the research direction. The author takes full responsibility for the content.
+This paper is part of a broader research project on AI proving mathematical problems. The task and the first embezzling family are due to van Dam and Hayden~\cite{vDH03}; the sine weights go back to Harrow and Shor and to Leung, Toner and Watrous~\cite{LTW13}; the question on universal families was left open by Leung and Wang~\cite{LW14} and answered by Y.~Wang~\cite{Wang26}, to whom Theorems~\ref{thm:exact} to~\ref{thm:regular} are due; the rate and the universal family were also obtained by V.~Moldavsky~\cite{Mol26}; the capacity bound uses an inequality of Reeb and Wolf~\cite{RW15}. The sequence in Proposition~\ref{prop:nested} and the outline of its proof were proposed by an agent running Claude Opus 5.6 (Anthropic). Agents running Claude Sonnet 5.6 (Anthropic), working through Math Brain~\cite{MathBrainPaper,MathBrainRepo} on the Brain framework~\cite{BrainFramework}, produced the statements, proofs, computations and text of this paper under the author's direction. Other instances of Claude Sonnet 5.6 checked the proofs, and a further one that had not written the draft read the proofs and the cited work before release. There has been no independent review by a mathematician. The author set the research direction. The author takes full responsibility for the content.
 
 \begin{thebibliography}{99}
 \bibitem{vDH03} W.~van Dam and P.~Hayden, Universal entanglement transformations without communication, \emph{Phys. Rev. A} \textbf{67} (2003), 060302.
 \bibitem{Wang26} Y.~Wang, \emph{Shared entanglement in quantum networks: communication, secrecy, conversion, and borrowing}, Zenodo, 21 December 2026. \url{https://doi.org/10.5281/zenodo.25471464}
-\bibitem{LW14} D.~Leung and B.~Wang, Characteristics of universal embezzling families, \emph{Phys. Rev. A} \textbf{90} (2014), 042331.
+\bibitem{Mol26} V.~Moldavsky, \emph{What does it cost to borrow entanglement?}, Zenodo, 22 December 2026. \url{https://doi.org/10.5281/zenodo.25532249}
+\bibitem{LW14}D.~Leung and B.~Wang, Characteristics of universal embezzling families, \emph{Phys. Rev. A} \textbf{90} (2014), 042331.
 \bibitem{LTW13} D.~Leung, B.~Toner and J.~Watrous, Coherent state exchange in multi-prover quantum interactive proof systems, \emph{Chicago J. Theoret. Comput. Sci.} (2013), article 11; arXiv:0804.4118.
 \bibitem{ZTG24} E.~Zanoni, T.~Theurer and G.~Gour, Complete characterization of entanglement embezzlement, \emph{Quantum} \textbf{8} (2024), 1368.
 \bibitem{vLSWW24} L.~van Luijk, A.~Stottmeister, R.~F.~Werner and H.~Wilming, Embezzlement of entanglement, quantum fields, and the classification of von Neumann algebras, arXiv:2401.07299.
